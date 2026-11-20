@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2752%27 r=%2742%27 fill=%27%238aa0b4%27/%3E%3Ccircle cx=%2735%27 cy=%2746%27 r=%276%27/%3E%3Ccircle cx=%2765%27 cy=%2746%27 r=%276%27/%3E%3Cellipse cx=%2750%27 cy=%2760%27 rx=%278%27 ry=%275%27/%3E%3C/svg%3E">
+<title>Seal of Approval: Sentence Edition</title>
+<meta name="description" content="A friendly grammar game: hunt for hidden mistakes in each sentence and earn the Seal of Approval!">
+<style>
+:root{
+  --sky1:#bdf1ff; --sky2:#6fd0f5; --sea1:#2aa7de; --sea2:#0b6fb3; --deep:#08436f;
+  --ink:#0d3b5e; --card:#ffffff; --coral:#ff7a59; --sun:#ffd25a; --mint:#3ecf9a; --bad:#e8505b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Trebuchet MS","Segoe UI","Comic Sans MS",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 38%,var(--sea1) 72%,var(--sea2) 100%) fixed;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+.bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0,rgba(255,255,255,.35) 40%,rgba(255,255,255,.1) 70%);border:1px solid rgba(255,255,255,.6);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
+.waves{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:0;pointer-events:none;opacity:.55}
+.waves svg{width:200%;height:100%;animation:drift 14s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.app{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:14px 14px 90px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 3px 0 rgba(8,67,111,.25))}
+h1{margin:0;font-size:clamp(1.25rem,4.6vw,2rem);line-height:1.05;color:#fff;text-shadow:0 3px 0 rgba(8,67,111,.45)}
+h1 small{display:block;font-size:.55em;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);text-shadow:none;opacity:.85}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.88);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;box-shadow:0 3px 0 rgba(8,67,111,.18);white-space:nowrap}
+.pill b{font-size:1.1em;color:var(--sea2)}
+main{margin-top:14px}
+.card{background:var(--card);border-radius:26px;padding:20px 20px 18px;box-shadow:0 8px 0 rgba(8,67,111,.2),0 18px 40px rgba(8,67,111,.25)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:800;font-size:.85rem;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.badge.easy{background:var(--mint)} .badge.medium{background:#f4a62a} .badge.hard{background:var(--coral)}
+.found{font-weight:800;font-size:1.05rem;background:#e9f8ff;border:2px solid #b7e6fa;border-radius:999px;padding:3px 14px}
+.guesses{font-weight:800;font-size:1.05rem;background:#fff6e0;border:2px solid #ffd98a;border-radius:999px;padding:3px 14px;white-space:nowrap}
+.guesses .dots{color:var(--coral);letter-spacing:.12em;display:inline-block;min-width:3.2em;text-align:left}
+.guesses.low{background:#ffecec;border-color:#f6a3a8}
+.guesses.pulse{animation:wig .45s ease}
+.counters{display:flex;gap:8px;flex-wrap:wrap}
+.fix.reveal{animation:flash 1.4s ease 2}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(62,207,154,0)}50%{box-shadow:0 0 0 8px rgba(62,207,154,.55);background:#c9f5e1}}
+.found.all{background:#e6fbf2;border-color:#9be5c6}
+.how{margin:4px 0 14px;font-size:1rem;opacity:.85}
+#sentence{
+  font-size:clamp(1.35rem,4.6vw,2.1rem);line-height:2.35;
+  padding:14px 12px;border-radius:18px;background:linear-gradient(180deg,#f4fcff,#e4f6ff);border:2px dashed #b7e6fa;
+  min-height:130px;user-select:none;-webkit-user-select:none;
+}
+.w,.g{cursor:pointer;touch-action:manipulation;position:relative}
+.w{display:inline-block;padding:0 3px;border-radius:10px;transition:background .15s;outline:none}
+.w:hover,.w:focus-visible{background:#cdeeff}
+.g{display:inline-block;width:.62em;height:1.25em;vertical-align:middle;border-radius:8px;margin:0 .04em}
+.g::after{content:"";position:absolute;left:50%;bottom:-.1em;width:.32em;height:.14em;margin-left:-.16em;border-radius:3px;background:#b7e6fa}
+.g:hover{background:#cdeeff}
+.g.open,.w.open{background:transparent}
+.g.open::after{display:none}
+.g.open{width:auto;margin:0 .15em}
+.w.open{padding:0}
+@media (pointer:coarse){.g{width:.8em}.g::after{width:.4em;margin-left:-.2em}}
+.wiggle{animation:wig .45s ease}
+@keyframes wig{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-3px) rotate(-2deg)}80%{transform:translateX(3px) rotate(1deg)}}
+.fix{
+  font:inherit;font-size:.92em;color:var(--ink);padding:0 .3em;border:3px solid var(--sun);border-radius:12px;background:#fffbe6;
+  line-height:1.5;outline:none;text-align:center;max-width:100%;
+}
+@media (max-width:600px){.fix{font-size:max(16px,.85em)}}
+.fix:focus{border-color:var(--sea1);box-shadow:0 0 0 4px rgba(42,167,222,.25)}
+.fix.bad{border-color:var(--bad);background:#fff0f0;animation:wig .45s ease}
+.fix.ok{border-color:var(--mint);background:#e6fbf2}
+.speech{margin-top:14px;display:flex;gap:12px;align-items:flex-start}
+.speech svg{width:46px;height:46px;flex:none}
+.bubble{position:relative;background:#e9f8ff;border:2px solid #b7e6fa;border-radius:16px;padding:10px 14px;font-weight:600;min-height:46px;flex:1;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-9px;top:16px;width:14px;height:14px;background:#e9f8ff;border-left:2px solid #b7e6fa;border-bottom:2px solid #b7e6fa;transform:rotate(45deg)}
+.bubble.warn{background:#fff6e0;border-color:#ffd98a}.bubble.warn::before{background:#fff6e0;border-color:#ffd98a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.btn{border:0;border-radius:999px;padding:12px 26px;font-weight:800;font-size:1.1rem;color:#fff;background:linear-gradient(180deg,#ff9a6b,var(--coral));box-shadow:0 5px 0 #c4482a;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c4482a}
+.btn.sea{background:linear-gradient(180deg,#4cc4f2,var(--sea1));box-shadow:0 5px 0 #11739f}
+.btn.sea:active{box-shadow:0 1px 0 #11739f}
+.btn.ghost{background:#eef7fc;color:var(--ink);box-shadow:0 4px 0 #c2dcea;padding:10px 18px;font-size:1rem}
+.btn.ghost:active{box-shadow:0 0 0 #c2dcea}
+.spacer{flex:1}
+select{font:inherit;font-weight:700;border-radius:999px;border:2px solid #c2dcea;background:#eef7fc;padding:8px 12px;color:var(--ink)}
+footer{margin-top:16px;text-align:center;color:#fff;font-size:.85rem;text-shadow:0 1px 0 rgba(8,67,111,.5)}
+footer a{color:#fff}
+.progress{margin-top:12px;font-size:.88rem;opacity:.8;text-align:right}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(6,50,90,.62);backdrop-filter:blur(3px);overflow:auto}
+.overlay[hidden]{display:none}
+.modal{position:relative;background:#fff;border-radius:28px;width:min(560px,100%);max-height:100%;overflow:auto;padding:18px 18px 20px;text-align:center;box-shadow:0 10px 0 rgba(8,67,111,.25),0 24px 60px rgba(0,0,0,.4);animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.seal-title{margin:4px 0 2px;font-size:clamp(1.7rem,7.5vw,2.6rem);font-weight:900;line-height:1;letter-spacing:.02em;
+  background:linear-gradient(90deg,#ff7a59,#ffb62e,#3ecf9a,#2aa7de,#ff7a59);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;filter:drop-shadow(0 2px 0 rgba(8,67,111,.25))}
+@keyframes shine{to{background-position:300% 0}}
+.stamp{width:78px;height:78px;margin:0 auto -6px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.points{font-weight:800;color:var(--sea2);margin:6px 0 10px}
+.fixedline{font-size:1.05rem;background:#e6fbf2;border:2px solid #9be5c6;border-radius:14px;padding:8px 12px;margin:8px 0 12px}
+.fixedline mark{background:#bff0d9;color:var(--ink);border-radius:6px;padding:0 3px;font-weight:800}
+figure{margin:0 0 12px}
+figure img,figure svg.fallback{width:100%;max-height:44vh;object-fit:cover;border-radius:18px;border:4px solid #d9f2ff;background:#cfeefc;display:block}
+figcaption{margin-top:6px;font-weight:700}
+.credit{font-size:.72rem;font-weight:400;opacity:.7;margin-top:2px}
+.credit a{color:inherit}
+.bonus h2{margin:6px 0 4px;font-size:clamp(1.4rem,6vw,2rem);color:var(--coral)}
+.vwrap{position:relative;border-radius:18px;overflow:hidden;background:#06324f;margin:10px 0}
+.vwrap video{width:100%;display:block;max-height:50vh;background:#000}
+.playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--coral);font-size:2rem;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.playbtn[hidden]{display:none}
+.closebtn{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;border:0;background:#eef7fc;font-size:1.4rem;font-weight:800;color:var(--ink);box-shadow:0 3px 0 #c2dcea;z-index:2}
+.confetti{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+<div class="waves" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 40 Q75 5 150 40 T300 40 T450 40 T600 40 T750 40 T900 40 T1050 40 T1200 40 V90 H0Z" fill="#ffffff" fill-opacity=".45"/><path d="M0 55 Q75 25 150 55 T300 55 T450 55 T600 55 T750 55 T900 55 T1050 55 T1200 55 V90 H0Z" fill="#08436f" fill-opacity=".35"/></svg></div>
+
+<div class="app">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse cx="50" cy="60" rx="40" ry="32" fill="#8aa0b4"/>
+      <ellipse cx="50" cy="68" rx="28" ry="20" fill="#dfe9f1"/>
+      <circle cx="34" cy="50" r="6.5" fill="#12293b"/><circle cx="66" cy="50" r="6.5" fill="#12293b"/>
+      <circle cx="36" cy="48" r="2.2" fill="#fff"/><circle cx="68" cy="48" r="2.2" fill="#fff"/>
+      <ellipse cx="50" cy="62" rx="9" ry="6" fill="#12293b"/>
+      <path d="M50 68 q-6 8 -12 4 M50 68 q6 8 12 4" stroke="#12293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M38 64 L16 58 M38 67 L14 68 M62 64 L84 58 M62 67 L86 68"/></g>
+      <path d="M30 28 q20 -18 40 0" stroke="#ffd25a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h1><small>Seal of Approval</small>Sentence Edition</h1>
+  </div>
+  <div class="hud" aria-label="Scoreboard">
+    <div class="pill">Score <b id="score">0</b></div>
+    <div class="pill">Streak <b id="streak">0</b></div>
+    <div class="pill">Solved <b id="completed">0</b></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-live="off">
+    <div class="topline">
+      <span class="badge easy" id="level">easy</span>
+      <span class="counters"><span class="guesses" id="guesses" aria-live="polite">Guesses left: <span class="dots" id="dots">●●●</span></span><span class="found" id="found">Found 0/0</span></span>
+    </div>
+    <p class="how">Hunt for the hidden mistakes! Tap a <b>word</b> or the <b>space between words</b>. A real mistake opens a box so you can fix it.</p>
+    <div id="sentence" role="group" aria-label="Sentence with hidden mistakes"></div>
+    <div class="speech">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="42" fill="#8aa0b4"/><ellipse cx="50" cy="66" rx="26" ry="20" fill="#dfe9f1"/><circle cx="35" cy="46" r="6" fill="#12293b"/><circle cx="65" cy="46" r="6" fill="#12293b"/><circle cx="37" cy="44" r="2" fill="#fff"/><circle cx="67" cy="44" r="2" fill="#fff"/><ellipse cx="50" cy="58" rx="8" ry="5.5" fill="#12293b"/></svg>
+      <div class="bubble" id="hint" role="status" aria-live="polite">Arf arf! Can you find all the mistakes?</div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="submit" type="button">Submit</button>
+      <button class="btn sea" id="nextInline" type="button" hidden>Next sentence &#9654;</button>
+      <button class="btn ghost" id="skip" type="button">Skip</button>
+      <span class="spacer"></span>
+      <span style="white-space:nowrap"><label for="levelSel" style="font-weight:700;font-size:.9rem">Level </label>
+      <select id="levelSel"><option value="mix">Mix</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></span>
+      <button class="btn ghost" id="mute" type="button" aria-label="Toggle sound" aria-pressed="false">Sound: on</button>
+    </div>
+    <div class="progress" id="milestone"></div>
+  </section>
+</main>
+<footer>Photos &amp; video from Wikimedia Commons &middot; <a href="CREDITS.txt" target="_blank" rel="noopener">credits</a></footer>
+</div>
+
+<!-- reward -->
+<div class="overlay" id="reward" hidden role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+  <div class="modal">
+    <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+      <g><path id="star" fill="#ffb62e" d="M50 2 L58 14 L72 8 L74 22 L88 24 L82 38 L96 46 L84 56 L92 70 L78 72 L76 86 L62 82 L54 96 L46 96 L38 82 L24 86 L22 72 L8 70 L16 56 L4 46 L18 38 L12 24 L26 22 L28 8 L42 14 Z"/></g>
+      <circle cx="50" cy="50" r="30" fill="#ff7a59"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+      <path d="M36 52 l10 10 l20 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="seal-title" id="rewardTitle">SEAL OF APPROVAL!</div>
+    <div class="points" id="rewardPoints"></div>
+    <div class="fixedline" id="rewardSentence"></div>
+    <figure id="rewardFig"></figure>
+    <button class="btn sea" id="nextBtn" type="button">Next sentence &#9654;</button>
+  </div>
+</div>
+
+<!-- bonus video -->
+<div class="overlay" id="bonus" hidden role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
+  <div class="modal bonus">
+    <button class="closebtn" id="bonusClose" type="button" aria-label="Close video">&times;</button>
+    <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/><circle cx="50" cy="50" r="30" fill="#2aa7de"/><text x="50" y="60" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Trebuchet MS,sans-serif">50</text></svg>
+    <h2 id="bonusTitle">BONUS TIME!</h2>
+    <div id="bonusMsg" style="font-weight:700">You solved 50 sentences! Enjoy a little seal.</div>
+    <div class="vwrap">
+      <video id="bonusVideo" muted playsinline loop preload="none" poster="images/harbor-seal.jpg">
+        <source src="videos/harbor-seal.webm" type="video/webm">
+        <source src="videos/harbor-seal.mp4" type="video/mp4">
+      </video>
+      <button class="playbtn" id="bonusPlay" type="button" aria-label="Play video">&#9654;</button>
+    </div>
+    <div class="credit">Video: &ldquo;Harbor seal 2024 10 19 03.webm&rdquo; by Alexis Lours, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Wikimedia Commons</div>
+    <div class="actions" style="justify-content:center"><button class="btn sea" id="bonusDone" type="button">Keep playing!</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------------------------------------------------------
+   SENTENCES
+   Markup: words are separated by spaces.
+   [shown|right]  a word that is shown wrong and must be fixed
+   {,}            a comma is missing in the gap right after the previous word
+   --------------------------------------------------------------- */
+var RAW = {
+easy: [
+ "[the|The] little seal clapped its [flippers|flippers.]",
+ "[seals|Seals] love to swim in the [ocean|ocean.]",
+ "[a|A] walrus has two big [tusks|tusks.]",
+ "[do|Do] manatees eat [seagrass.|seagrass?]",
+ "Wow {,} that seal is [huge.|huge!]",
+ "[i|I] saw a sea lion at the [beach|beach.]",
+ "[the|The] elephant seal took a [nap|nap.]",
+ "[did|Did] you see the walrus [dive.|dive?]",
+ "[look|Look] at the manatee [swim|swim!]",
+ "[dolphins|Dolphins] and seals are good [swimmers|swimmers.]",
+ "[what|What] a cute baby [seal.|seal!]",
+ "[my|My] favorite animal is the [walrus|walrus.]",
+ "[can|Can] seals hold their breath for a long [time.|time?]",
+ "Yes {,} seals can dive very [deep|deep.]",
+ "[Its|It's] a sunny day at the [beach|beach.]",
+ "We [dont|don't] see any [sharks|sharks.]",
+ "[Im|I'm] building a sandcastle by the [sea|sea.]",
+ "[the|The] crab walked [sideways|sideways.]",
+ "[fish|Fish] swim in [schools|schools.]",
+ "Do you like [Penguins|penguins] [too.|too?]",
+ "The [Ocean|ocean] is very [deep|deep.]",
+ "[manatees|Manatees] are called sea [cows|cows.]",
+ "[Wheres|Where's] the baby [manatee.|manatee?]",
+ "[Whos|Who's] ready to see the sea [lions.|lions?]"
+],
+medium: [
+ "[the|The] seals sat on the rocks {,} and they barked [loudly|loudly.]",
+ "[after|After] lunch {,} the sea lion took a [nap|nap.]",
+ "[the|The] seals shared [there|their] fish with the [pups|pups.]",
+ "Look {,} [their|there] is a walrus on the [ice.|ice!]",
+ "[the|The] [seals|seal's] pup is [hungry|hungry.]",
+ "[Were|We're] going to the aquarium tomorrow {,} and I can't [wait.|wait!]",
+ "I packed a towel {,} a hat {,} and sunscreen for the [beach|beach.]",
+ "[Its|It's] time to feed the seals {,} so grab the [fish|fish.]",
+ "[florida|Florida] is warm {,} so manatees like to [visit|visit.]",
+ "Sea lions can walk on their flippers {,} but seals [cant|can't] do [that|that.]",
+ "Look {,} [theyre|they're] playing in the water over [their.|there.]",
+ "[the|The] seal put [it's|its] head under the [water|water.]",
+ "[which|Which] is bigger, a seal or a [walrus.|walrus?]",
+ "[on|On] Monday {,} we visited the aquarium and saw a [walrus.|walrus!]",
+ "[the|The] pup was tired {,} so it fell asleep [quickly|quickly.]",
+ "Ben and Mia went to the beach {,} and [there|their] mom brought [snacks|snacks.]",
+ "[the|The] otter held a shell {,} and it cracked it open with a [rock|rock.]",
+ "[look|Look] {,} the sea lion is balancing a [ball|ball!]",
+ "Our teacher showed us a map {,} and we found [there|their] island [today|today.]",
+ "[Lets|Let's] go see the penguins {,} then visit the [seals?|seals.]",
+ "Please {,} [dont|don't] touch the wild [seals|seals.]"
+],
+hard: [
+ "[after|After] a long swim {,} the elephant seal rested on the [beach|beach.]",
+ "[my|My] sister {,} who loves manatees {,} drew a big [picture|picture.]",
+ "[the|The] sea lions [dont|don't] sleep in [dens,|dens;] they nap on the [docks|docks.]",
+ "Seals love three [things;|things:] eating {,} swimming {,} and [napping|napping.]",
+ "[Its|It's] [there|their] turn to eat {,} so the keeper tosses [fish|fish.]",
+ "[wow|Wow] {,} look at how fast the seal [swims.|swims!]",
+ "[did|Did] you know that a walrus uses [it's|its] tusks to climb onto [ice.|ice?]",
+ "[in|In] the winter {,} manatees swim to warm springs where [theyre|they're] [safe|safe.]",
+ "[Mias|Mia's] favorite animal is the harbor seal {,} but [Bens|Ben's] is the [walrus|walrus.]",
+ "[when|When] the tide came in {,} the seals swam [too|to] [there|their] rocks.",
+ "Our class visited [monterey|Monterey] Bay in [california|California] {,} and we saw [otters|otters.]",
+ "Seals [cant|can't] fly {,} but they sure can [swim.|swim!]",
+ "[hurry|Hurry] up {,} the show is about to [start.|start!]",
+ "[fish|Fish] {,} crabs {,} and shrimp are [there|their] favorite foods.",
+ "[Its|It's] amazing how long seals can hold [there|their] [breath|breath!]",
+ "Last summer {,} we saw a seal {,} a sea lion {,} and a [walrus|walrus.]",
+ "[can|Can] you believe that [Elephant|elephant] seals can dive for two [hours.|hours?]",
+ "[sam|Sam] {,} Mia {,} and Ben fed the seals on [Tuesday|Tuesday.]",
+ "On our trip {,} we learned that walruses live in the [arctic|Arctic] {,} but manatees live in warm [water|water.]",
+ "[Its|It's] lunchtime {,} and the seals are very [excited.|excited!]",
+ "[Whats|What's] the biggest animal in the sea {,} a whale or a [walrus.|walrus?]",
+ "[when|When] [theyre|they're] hungry {,} sea lions bark [loudly|loudly.]"
+]
+};
+function core(s){return s.replace(/[.!?,;:]+$/,"");}
+function strip(s){return s.replace(/[^A-Za-z0-9]/g,"").toLowerCase();}
+function classify(shown,right){
+  if(shown!==right && shown.toLowerCase()===right.toLowerCase()) return "cap";
+  if(strip(shown)===strip(right)){
+    if(core(shown)!==core(right)) return "apos";
+    return /[.!?]$/.test(right) ? "end" : "punct";
+  }
+  return "word";
+}
+function parse(src,level,id){
+  var toks=src.trim().split(/\s+/), words=[], gapNeed={};
+  toks.forEach(function(t){
+    if(t==="{,}"){ gapNeed[words.length-1]=","; return; }
+    var m=t.match(/^\[(.+)\|(.+)\]$/);
+    words.push(m?{shown:m[1],right:m[2]}:{shown:t,right:t});
+  });
+  var mistakes=[];
+  words.forEach(function(w,i){
+    if(w.shown!==w.right) mistakes.push({key:"w"+i,kind:"word",i:i,shown:w.shown,right:w.right,type:classify(w.shown,w.right)});
+    if(gapNeed[i]) mistakes.push({key:"g"+i,kind:"gap",i:i,shown:"",right:",",type:"comma"});
+  });
+  var correct=words.map(function(w,i){return w.right+(gapNeed[i]||"");}).join(" ");
+  return {id:id,level:level,words:words,gapNeed:gapNeed,mistakes:mistakes,correct:correct,
+          shownText:words.map(function(w,i){return w.shown;}).join(" ")};
+}
+var SENT=[]; ["easy","medium","hard"].forEach(function(lv){RAW[lv].forEach(function(s){SENT.push(parse(s,lv,SENT.length));});});
+
+/* ---------------------------------------------------------------
+   Pictures (Wikimedia Commons, see CREDITS.txt)
+   --------------------------------------------------------------- */
+var CC_BYSA4={name:"CC BY-SA 4.0",url:"https://creativecommons.org/licenses/by-sa/4.0/"};
+var PD={name:"Public domain",url:""};
+var ANIMALS=[
+ {name:"harbor seal",fact:"Harbor seals can nap underwater and hold their breath for about 30 minutes!",photos:[
+   {src:"images/harbor-seal.jpg",author:"Christian David",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg"}]},
+ {name:"sea lion",fact:"Sea lions have little ear flaps and can walk on their big flippers.",photos:[
+   {src:"images/sea-lion.jpg",author:"Rhododendrites",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg"}]},
+ {name:"elephant seal",fact:"Elephant seals can dive deeper than a skyscraper is tall!",photos:[
+   {src:"images/elephant-seal.jpg",author:"Rhododendrites",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Elephant_seals_at_Ano_Nuevo_(91604).jpg"}]},
+ {name:"walrus",fact:"A walrus uses its tusks like ice picks to haul itself out of the water.",photos:[
+   {src:"images/walrus.jpg",author:"AWeith",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg"}]},
+ {name:"manatee",fact:"Manatees are gentle &ldquo;sea cows&rdquo; that munch on plants all day.",photos:[
+   {src:"images/manatee.jpg",author:"Galen Rathbun (U.S. Fish &amp; Wildlife Service)",lic:PD,page:"https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg"},
+   {src:"images/manatee-2.jpg",author:"Michael Barera",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_November_2022_101_(Manatee_at_Blue_Springs,_Florida).jpg"}]}
+];
+function fallbackSvg(){
+  return '<svg class="fallback" viewBox="0 0 320 200" role="img" aria-label="Cute cartoon seal"><rect width="320" height="200" fill="#8fdcfa"/><rect y="130" width="320" height="70" fill="#2aa7de"/>'+
+   '<ellipse cx="160" cy="125" rx="95" ry="48" fill="#8aa0b4"/><ellipse cx="160" cy="140" rx="60" ry="30" fill="#dfe9f1"/><circle cx="130" cy="100" r="9" fill="#12293b"/><circle cx="190" cy="100" r="9" fill="#12293b"/>'+
+   '<circle cx="133" cy="97" r="3" fill="#fff"/><circle cx="193" cy="97" r="3" fill="#fff"/><ellipse cx="160" cy="120" rx="13" ry="9" fill="#12293b"/><path d="M160 130 q-9 12 -19 6 M160 130 q9 12 19 6" stroke="#12293b" stroke-width="3" fill="none"/></svg>';
+}
+
+/* ---------------------------------------------------------------
+   Utilities, storage, sound
+   --------------------------------------------------------------- */
+var $=function(id){return document.getElementById(id);};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var STORE="sealSentence.v1";
+var saved={completed:0,score:0,best:0,muted:false};
+function load(){ try{ var r=localStorage.getItem(STORE); if(r){var o=JSON.parse(r); for(var k in saved) if(o&&typeof o[k]!=="undefined") saved[k]=o[k];} }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(saved)); }catch(e){} }
+load();
+
+var ac=null;
+function actx(){
+  try{
+    if(!ac){var C=window.AudioContext||window.webkitAudioContext; if(C) ac=new C();}
+    if(ac&&ac.state==="suspended"&&ac.resume) ac.resume().catch(function(){});
+  }catch(e){ac=null;}
+  return ac;
+}
+function tone(f,t0,d,type,v){
+  if(saved.muted) return;
+  try{
+    var a=actx(); if(!a) return;
+    var o=a.createOscillator(), g=a.createGain(), s=a.currentTime+t0;
+    o.type=type||"sine"; o.frequency.setValueAtTime(f,s);
+    g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(v||0.05,s+0.02); g.gain.exponentialRampToValueAtTime(0.0001,s+d);
+    o.connect(g); g.connect(a.destination); o.start(s); o.stop(s+d+0.05);
+  }catch(e){}
+}
+var sfx={
+  pop:function(){tone(560,0,.12,"sine",.05);tone(840,.05,.1,"sine",.025);},
+  nope:function(){tone(230,0,.18,"triangle",.05);tone(200,.08,.18,"triangle",.04);},
+  found:function(){tone(660,0,.14,"sine",.06);tone(880,.1,.2,"sine",.06);},
+  hint:function(){tone(520,0,.16,"triangle",.045);tone(440,.12,.22,"triangle",.045);},
+  win:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,i*.1,.4,"triangle",.06);tone(f*2,i*.1+.03,.25,"sine",.02);});},
+  bonus:function(){[392,523,659,784,659,784,1047].forEach(function(f,i){tone(f,i*.12,.35,"triangle",.06);});}
+};
+
+/* ---------------------------------------------------------------
+   Game state
+   --------------------------------------------------------------- */
+var MAX_GUESSES=3;
+var cur=null, bag=[], lastId=-1, filter="mix", session={streak:0,reshuffles:0,drawn:0};
+var sentenceEl=$("sentence"), hintEl=$("hint"), foundEl=$("found");
+
+function updateHud(){
+  $("score").textContent=saved.score; $("streak").textContent=session.streak; $("completed").textContent=saved.completed;
+  var left=50-(saved.completed%50);
+  $("milestone").textContent="Seal video bonus in "+left+" sentence"+(left===1?"":"s");
+  $("mute").textContent="Sound: "+(saved.muted?"off":"on"); $("mute").setAttribute("aria-pressed",String(!!saved.muted));
+}
+function say(msg,warn){ hintEl.textContent=msg; hintEl.classList.toggle("warn",!!warn); }
+function pool(){ return SENT.filter(function(s){return filter==="mix"||s.level===filter;}); }
+function draw(){
+  var p=pool();
+  if(!bag.length){
+    bag=shuffle(p.map(function(s){return s.id;})); session.reshuffles++;
+    if(bag.length>1&&bag[bag.length-1]===lastId){var t=bag[0];bag[0]=bag[bag.length-1];bag[bag.length-1]=t;}
+  }
+  session.drawn++;
+  return SENT[bag.pop()];
+}
+
+function foundCount(){ var n=0; cur.s.mistakes.forEach(function(m){ if(cur.open[m.key]) n++; }); return n; }
+function updateGuesses(pulse){
+  var g=cur.guesses, d="";
+  for(var i=0;i<g;i++) d+="\u25cf";
+  $("dots").textContent=d;
+  $("guesses").setAttribute("aria-label","Guesses left: "+g);
+  $("guesses").classList.toggle("low",g<=1);
+  if(pulse){ var el=$("guesses"); el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+}
+function outOfGuesses(){
+  cur.done=true; cur.failed=true;
+  session.streak=0; updateHud();
+  cur.s.mistakes.forEach(function(m){
+    if(!cur.open[m.key]) reveal(m,true);
+    var inp=cur.inputs[m.key];
+    inp.value=m.right; sizeInput(inp); inp.readOnly=true; inp.classList.remove("bad"); inp.classList.add("ok");
+    inp.classList.remove("reveal"); void inp.offsetWidth; inp.classList.add("reveal");
+  });
+  updateFound(); updateGuesses();
+  say("Out of guesses! No worries, here are the answers. Your streak starts again, but your score is safe. Let's try a new one!",true);
+  sfx.hint();
+  $("submit").hidden=true; $("nextInline").hidden=false;
+  try{ $("nextInline").focus(); }catch(e){}
+}
+function updateFound(){
+  var n=foundCount(), t=cur.s.mistakes.length;
+  foundEl.textContent="Found "+n+"/"+t; foundEl.classList.toggle("all",n===t);
+}
+
+function loadSentence(s){
+  cur={s:s,open:{},inputs:{},locked:{},wrongSubmits:0,submits:0,done:false,failed:false,guesses:MAX_GUESSES};
+  lastId=s.id;
+  var lv=$("level"); lv.textContent=s.level; lv.className="badge "+s.level;
+  sentenceEl.innerHTML="";
+  s.words.forEach(function(w,i){
+    var sp=document.createElement("span"); sp.className="w"; sp.dataset.key="w"+i; sp.textContent=w.shown;
+    sp.setAttribute("role","button"); sp.tabIndex=0;
+    sentenceEl.appendChild(sp);
+    if(i<s.words.length-1){
+      var g=document.createElement("span"); g.className="g"; g.dataset.key="g"+i; g.setAttribute("role","button"); g.tabIndex=-1;
+      g.setAttribute("aria-label","space between "+w.shown+" and "+s.words[i+1].shown);
+      sentenceEl.appendChild(g);
+    }
+  });
+  $("submit").hidden=false; $("nextInline").hidden=true;
+  updateGuesses(); updateFound(); updateHud();
+  say("Arf arf! Can you find all the mistakes?");
+}
+function nextSentence(){ closeReward(); loadSentence(draw()); }
+
+function elFor(key){ return sentenceEl.querySelector('[data-key="'+key+'"]'); }
+function wiggle(el){ el.classList.remove("wiggle"); void el.offsetWidth; el.classList.add("wiggle"); }
+function sizeInput(inp){ inp.style.width=(Math.max(inp.value.length,2)+2)+"ch"; }
+
+function reveal(m,silent){
+  var el=elFor(m.key); if(!el) return;
+  var inp=document.createElement("input");
+  inp.type="text"; inp.className="fix"; inp.value=m.shown; inp.autocomplete="off"; inp.autocapitalize="off"; inp.spellcheck=false;
+  inp.setAttribute("aria-label",m.kind==="gap"?"type the missing punctuation":"fix this word");
+  if(m.kind==="gap") inp.placeholder="\u2026";
+  inp.dataset.key=m.key;
+  el.textContent=""; el.classList.add("open"); el.appendChild(inp);
+  sizeInput(inp);
+  inp.addEventListener("input",function(){ inp.classList.remove("bad"); sizeInput(inp); });
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); submit(); } });
+  cur.open[m.key]=true; cur.inputs[m.key]=inp;
+  if(silent) return;
+  updateFound(); sfx.found();
+  var n=foundCount(), t=cur.s.mistakes.length;
+  say(n===t ? "That's all of them! Type the fixes, then press Submit." : "Nice find! "+n+" of "+t+" found"+(m.kind==="gap"?" - type what belongs in the gap." : " - fix it in the box."));
+  inp.focus(); try{inp.select();}catch(e){}
+}
+
+function onSentenceClick(e){
+  if(!cur||cur.done) return;
+  var t=e.target.closest&&e.target.closest(".w,.g"); if(!t||!sentenceEl.contains(t)) return;
+  if(e.target.tagName==="INPUT") return;
+  var key=t.dataset.key;
+  if(cur.open[key]){ var inp=cur.inputs[key]; if(inp) inp.focus(); return; }
+  var m=cur.s.mistakes.filter(function(x){return x.key===key;})[0];
+  if(m){ reveal(m); }
+  else {
+    wiggle(t); sfx.nope();
+    cur.guesses--; updateGuesses(true);
+    if(cur.guesses<=0){ outOfGuesses(); return; }
+    say("Hmm, that part looks fine. "+cur.guesses+(cur.guesses===1?" guess":" guesses")+" left, so look carefully!",true);
+  }
+}
+sentenceEl.addEventListener("click",onSentenceClick);
+sentenceEl.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("w")){ e.preventDefault(); onSentenceClick(e); }
+});
+
+var HINTS={
+  cap:"Check the capital letters. Sentences and names start with a capital, but other words shouldn't.",
+  comma:"A comma belongs here. Type just the comma.",
+  end:"Look at the very end. Is it a statement, a question or an exclamation? Pick the right mark.",
+  punct:"That punctuation mark isn't quite right. Try a different one.",
+  apos:"Think about the apostrophe. It shows who owns something or a missing letter, like in don't.",
+  word:"That's a tricky mix-up! Think about which word fits the meaning."
+};
+function hintFor(m,val){
+  var w=(m.right||"").toLowerCase().replace(/[^a-z']/g,"");
+  if(/^(their|there|they're)$/.test(w)) return "their = belongs to them, there = a place, they're = they are. Which one fits?";
+  if(/^(its|it's)$/.test(w)) return "its = belongs to it, it's = it is. Which one fits?";
+  if(m.type==="end"){
+    if(!/[.!?]$/.test(val.trim())) return "Something is missing at the very end of the sentence.";
+    return "Is this sentence asking a question, telling something, or excited? Pick the matching mark.";
+  }
+  return HINTS[m.type];
+}
+var CLUE={cap:"a capital letter",comma:"a missing comma",end:"the ending mark",punct:"a punctuation mark",apos:"an apostrophe",word:"a mixed-up word"};
+
+function submit(){
+  if(!cur||cur.done) return;
+  cur.submits++;
+  var s=cur.s, wrong=[], missing=[], good=0;
+  s.mistakes.forEach(function(m){
+    if(!cur.open[m.key]){ missing.push(m); return; }
+    var inp=cur.inputs[m.key];
+    if(inp.value.trim()===m.right){ good++; inp.classList.remove("bad"); inp.classList.add("ok"); inp.readOnly=true; }
+    else wrong.push(m);
+  });
+  if(!wrong.length&&!missing.length){ win(); return; }
+  cur.wrongSubmits++;
+  if(session.streak>0){ session.streak=0; updateHud(); }
+  var msg=[];
+  if(wrong.length){
+    wrong.forEach(function(m){ var inp=cur.inputs[m.key]; inp.classList.add("bad"); });
+    msg.push("Almost! "+(wrong.length===1?"One fix isn't right yet.":wrong.length+" fixes aren't right yet.")+" "+hintFor(wrong[0],cur.inputs[wrong[0].key].value));
+    if(wrong.length>0) cur.inputs[wrong[0].key].focus();
+  }
+  if(missing.length){
+    var base=(wrong.length?"Also, ":"")+missing.length+(missing.length===1?" mistake is":" mistakes are")+" still hiding. Tap words and the spaces between them!";
+    if(cur.wrongSubmits>=2 && !wrong.length) base+=" Clue: look for "+CLUE[missing[0].type]+".";
+    msg.push(base);
+  }
+  say(msg.join(" "),true); sfx.hint();
+}
+
+/* ---------------------------------------------------------------
+   Celebrations
+   --------------------------------------------------------------- */
+var lastPhoto="";
+function pickPhoto(){
+  var a,p,tries=0;
+  do{ a=ANIMALS[Math.floor(Math.random()*ANIMALS.length)]; p=a.photos[Math.floor(Math.random()*a.photos.length)]; tries++; }while(p.src===lastPhoto&&tries<10);
+  lastPhoto=p.src; return {a:a,p:p};
+}
+function fixedHtml(s){
+  var out=[];
+  s.words.forEach(function(w,i){
+    var wrongWord=w.shown!==w.right, txt=w.right;
+    var h = wrongWord ? "<mark>"+esc(txt)+"</mark>" : esc(txt);
+    if(s.gapNeed[i]) h+="<mark>,</mark>";
+    out.push(h);
+  });
+  return out.join(" ");
+}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function confetti(n){
+  var cols=["#ff7a59","#ffd25a","#3ecf9a","#2aa7de","#ffffff","#b18cff"];
+  for(var i=0;i<n;i++){
+    var c=document.createElement("div"); c.className="confetti";
+    var sz=6+Math.random()*9; c.style.cssText="left:"+Math.random()*100+"vw;width:"+sz+"px;height:"+sz*(Math.random()>.5?1:.5)+"px;background:"+cols[i%cols.length]+";border-radius:"+(Math.random()>.5?"50%":"2px")+";animation-duration:"+(2.2+Math.random()*2.2)+"s;animation-delay:"+Math.random()*.6+"s";
+    document.body.appendChild(c); (function(el){setTimeout(function(){el.remove();},5500);})(c);
+  }
+}
+var pendingBonus=false;
+function win(){
+  cur.done=true;
+  var s=cur.s, base={easy:10,medium:20,hard:30}[s.level];
+  var perfect=cur.wrongSubmits===0;
+  if(perfect) session.streak++; else session.streak=0;
+  var bonus=perfect?(5+Math.min(session.streak,10)*2):0;
+  var pts=base+bonus;
+  saved.score+=pts; saved.completed++; if(session.streak>saved.best) saved.best=session.streak; save();
+  updateHud();
+  $("rewardPoints").textContent="+"+pts+" points"+(perfect?" \u2022 perfect, no wrong tries! Streak "+session.streak:"")+(!perfect?" \u2022 streak reset, you'll get it next time":"");
+  $("rewardSentence").innerHTML=fixedHtml(s);
+  var pk=pickPhoto(), fig=$("rewardFig"); fig.innerHTML="";
+  var img=new Image(); img.alt="A "+pk.a.name+" (photo from Wikimedia Commons)"; img.decoding="async";
+  img.onerror=function(){ img.replaceWith(fallbackDiv()); };
+  function fallbackDiv(){ var d=document.createElement("div"); d.innerHTML=fallbackSvg(); return d.firstChild; }
+  img.src=pk.p.src; fig.appendChild(img);
+  var cap=document.createElement("figcaption"); cap.innerHTML="Say hi to a "+pk.a.name+"! "+pk.a.fact; fig.appendChild(cap);
+  var cr=document.createElement("div"); cr.className="credit";
+  cr.innerHTML='Photo: <a href="'+pk.p.page+'" target="_blank" rel="noopener">'+pk.p.author+"</a>, "+(pk.p.lic.url?'<a href="'+pk.p.lic.url+'" target="_blank" rel="noopener">'+pk.p.lic.name+"</a>":pk.p.lic.name)+", via Wikimedia Commons";
+  fig.appendChild(cr);
+  $("reward").hidden=false; $("reward").dataset.animal=pk.a.name; $("reward").dataset.photo=pk.p.src;
+  say("SEAL OF APPROVAL! Great job!");
+  sfx.win(); confetti(70);
+  setTimeout(function(){ $("nextBtn").focus(); },50);
+  if(saved.completed%50===0){ pendingBonus=true; setTimeout(function(){ if(pendingBonus) showBonus(); },1400); }
+}
+function closeReward(){ $("reward").hidden=true; }
+
+function showBonus(){
+  pendingBonus=false;
+  var v=$("bonusVideo"); $("bonus").hidden=false;
+  $("bonusMsg").textContent="You've solved "+saved.completed+" sentences! Enjoy a little seal.";
+  sfx.bonus(); confetti(40);
+  v.muted=true; v.currentTime=0;
+  var p; try{ p=v.play(); }catch(e){}
+  if(p&&p.catch) p.catch(function(){ syncPlayBtn(); });
+  syncPlayBtn();
+}
+function syncPlayBtn(){ var v=$("bonusVideo"); $("bonusPlay").hidden=!v.paused; }
+function closeBonus(){
+  var v=$("bonusVideo"); try{v.pause();}catch(e){}
+  $("bonus").hidden=true; syncPlayBtn();
+  if(!$("reward").hidden) setTimeout(function(){$("nextBtn").focus();},30);
+}
+$("bonusPlay").addEventListener("click",function(){ var v=$("bonusVideo"); v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
+$("bonusVideo").addEventListener("click",function(){ var v=$("bonusVideo"); if(v.paused){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else v.pause(); });
+["play","pause","playing","ended"].forEach(function(ev){ $("bonusVideo").addEventListener(ev,syncPlayBtn); });
+$("bonusClose").addEventListener("click",closeBonus);
+$("bonusDone").addEventListener("click",closeBonus);
+$("bonus").addEventListener("click",function(e){ if(e.target===$("bonus")) closeBonus(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("bonus").hidden) closeBonus(); });
+
+/* ---------------------------------------------------------------
+   Controls
+   --------------------------------------------------------------- */
+$("submit").addEventListener("click",function(){ actx(); submit(); });
+$("skip").addEventListener("click",function(){ actx(); session.streak=0; sfx.pop(); loadSentence(draw()); });
+$("nextInline").addEventListener("click",function(){ actx(); sfx.pop(); nextSentence(); });
+$("nextBtn").addEventListener("click",function(){ actx(); sfx.pop(); nextSentence(); });
+$("mute").addEventListener("click",function(){ saved.muted=!saved.muted; save(); updateHud(); if(!saved.muted){actx();sfx.pop();} });
+$("levelSel").addEventListener("change",function(e){ filter=e.target.value; bag=[]; session.streak=0; loadSentence(draw()); });
+document.addEventListener("pointerdown",function(){ actx(); },{once:true});
+
+/* bubbles */
+(function(){
+  var b=$("bubbles"); if(!b) return;
+  for(var i=0;i<16;i++){ var d=document.createElement("i"), sz=8+Math.random()*26;
+    d.style.cssText="left:"+Math.random()*100+"%;width:"+sz+"px;height:"+sz+"px;animation-duration:"+(9+Math.random()*14)+"s;animation-delay:-"+Math.random()*20+"s";
+    b.appendChild(d); }
+})();
+
+/* ---------------------------------------------------------------
+   QA hook
+   --------------------------------------------------------------- */
+window.__ss={
+  sentences:SENT,
+  counts:function(){var c={easy:0,medium:0,hard:0};SENT.forEach(function(s){c[s.level]++;});c.total=SENT.length;return c;},
+  info:function(){ return {guesses:cur.guesses,failed:cur.failed,id:cur.s.id,level:cur.s.level,shown:cur.s.shownText,correct:cur.s.correct,mistakes:cur.s.mistakes.slice(),found:foundCount(),done:cur.done,
+      completed:saved.completed,score:saved.score,streak:session.streak,bagLeft:bag.length,reshuffles:session.reshuffles,drawn:session.drawn}; },
+  solve:function(){
+    if(!cur||cur.done) return false;
+    cur.s.mistakes.forEach(function(m){ if(!cur.open[m.key]) reveal(m); var inp=cur.inputs[m.key]; inp.value=m.right; sizeInput(inp); });
+    submit(); return cur.done;
+  },
+  setCompleted:function(n){ saved.completed=Math.max(0,n|0); save(); updateHud(); return saved.completed; },
+  showBonus:showBonus,
+  next:nextSentence,
+  load:function(id){ closeReward(); loadSentence(SENT[id]); },
+  validate:function(){
+    var bad=[]; SENT.forEach(function(s){ var n=s.mistakes.length; if(n<2||n>4) bad.push([s.id,"mistake count "+n]); if(s.shownText===s.correct) bad.push([s.id,"no difference"]); });
+    return {ok:!bad.length,bad:bad,counts:this.counts()};
+  }
+};
+
+loadSentence(draw());
+})();
+</script>
+</body>
+</html>

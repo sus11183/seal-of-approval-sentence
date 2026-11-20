@@ -1,0 +1,45 @@
+Seal of Approval: Sentence Edition - credits
+=============================================
+Game code, sentences, artwork (mascot, UI) and sounds: original, made for this game.
+Sounds are generated live with the Web Audio API (no audio files).
+
+Photos (downloaded from Wikimedia Commons, resized to 960px wide)
+------------------------------------------------------------------
+images/harbor-seal.jpg
+  "Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg"
+  by Christian David - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg
+
+images/sea-lion.jpg
+  "California sea lion in La Jolla (70568).jpg"
+  by Rhododendrites - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg
+
+images/elephant-seal.jpg
+  "Elephant seals at Ano Nuevo (91604).jpg"
+  by Rhododendrites - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  https://commons.wikimedia.org/wiki/File:Elephant_seals_at_Ano_Nuevo_(91604).jpg
+
+images/walrus.jpg
+  "Walrus (Odobenus rosmarus) on Svalbard.jpg"
+  by AWeith - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg
+
+images/manatee.jpg
+  "Manatee with calf.PD - colour corrected.jpg"
+  by Galen Rathbun (U.S. Fish & Wildlife Service) - Public domain
+  https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg
+
+images/manatee-2.jpg
+  "Milwaukee Public Museum November 2022 101 (Manatee at Blue Springs, Florida).jpg"
+  by Michael Barera - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_November_2022_101_(Manatee_at_Blue_Springs,_Florida).jpg
+
+(The CC BY-SA photos were resized/compressed; no other changes. The same license applies to those copies.)
+
+Video
+-----
+videos/harbor-seal.webm and videos/harbor-seal.mp4
+  "Harbor seal 2024 10 19 03.webm" by Alexis Lours
+  CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+  Source: Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Harbor_seal_2024_10_19_03.webm)
