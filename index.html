@@ -113,6 +113,68 @@ figure img,figure svg.fallback{width:100%;max-height:44vh;object-fit:cover;borde
 figcaption{margin-top:6px;font-weight:700}
 .credit{font-size:.72rem;font-weight:400;opacity:.7;margin-top:2px}
 .credit a{color:inherit}
+/* rarity */
+.rarity{display:inline-flex;align-items:center;gap:.5em;margin:2px auto 6px;padding:6px 20px;border-radius:999px;font-weight:900;font-size:clamp(1.05rem,4.6vw,1.5rem);letter-spacing:.14em;text-transform:uppercase;color:#fff;border:3px solid rgba(255,255,255,.85);box-shadow:0 4px 0 rgba(0,0,0,.2);text-shadow:0 2px 0 rgba(0,0,0,.28)}
+.rarity.small{font-size:.8rem;padding:3px 12px;margin:0;letter-spacing:.1em}
+.rarity .ri{font-size:.85em}
+.rarity.common{background:linear-gradient(180deg,#a9b6c2,#7d8c99)}
+.rarity.uncommon{background:linear-gradient(180deg,#5fe0a0,#1fa86a)}
+.rarity.rare{background:linear-gradient(180deg,#5ab8ff,#1769d6)}
+.rarity.legendary{background:linear-gradient(180deg,#ffd966,#f08a00);color:#5a2c00;text-shadow:0 1px 0 rgba(255,255,255,.5);animation:glowGold 1.8s ease-in-out infinite}
+.rarity.mythic{background:linear-gradient(180deg,#ff6ad5,#8a2be2);animation:glowPink 1.6s ease-in-out infinite}
+.rarity.secret{background:linear-gradient(135deg,#111827,#0e7490 50%,#111827);background-size:200% 200%;border-color:#67e8f9;color:#a5f3fc;animation:secretShift 3s linear infinite,glowCyan 1.6s ease-in-out infinite}
+.rarity.godly{background:linear-gradient(90deg,#ff5f6d,#ffc371,#fff27a,#5fe0a0,#5ab8ff,#b18cff,#ff5f6d);background-size:300% 100%;color:#fff;animation:shine 2.4s linear infinite,glowGodly 1.2s ease-in-out infinite}
+@keyframes glowGold{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 8px 2px rgba(255,190,40,.55)}50%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 22px 7px rgba(255,190,40,.95)}}
+@keyframes glowPink{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 8px 2px rgba(255,90,220,.55)}50%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 24px 8px rgba(255,90,220,.95)}}
+@keyframes glowCyan{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 8px 2px rgba(34,211,238,.5)}50%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 24px 8px rgba(34,211,238,.95)}}
+@keyframes glowGodly{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 12px 3px rgba(255,255,255,.7)}50%{box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 32px 12px rgba(255,230,120,1)}}
+@keyframes secretShift{to{background-position:200% 200%}}
+.oddsline{font-size:.78rem;font-weight:700;opacity:.65;margin-bottom:8px}
+.photoRow{display:flex;gap:12px;align-items:center;justify-content:center}
+.photoWrap{position:relative;flex:1 1 auto;min-width:0;border-radius:22px;padding:4px}
+.photoWrap img,.photoWrap svg.fallback{width:100%;max-height:44vh;object-fit:cover;border-radius:18px;border:4px solid #d9f2ff;background:#cfeefc;display:block}
+.photoWrap.tier-uncommon img{border-color:#8defbf}
+.photoWrap.tier-rare img{border-color:#82c6ff}
+.photoWrap.tier-legendary{background:linear-gradient(135deg,#ffe28a,#f5a000,#ffe28a);animation:glowGold 1.8s ease-in-out infinite}
+.photoWrap.tier-legendary img{border-color:#fff2c4}
+.photoWrap.tier-mythic{background:linear-gradient(135deg,#ff9be8,#8a2be2,#ff9be8);animation:glowPink 1.6s ease-in-out infinite}
+.photoWrap.tier-mythic img{border-color:#ffd6f6}
+.photoWrap.tier-secret{background:linear-gradient(135deg,#0e7490,#67e8f9,#0e7490);animation:glowCyan 1.6s ease-in-out infinite}
+.photoWrap.tier-secret img{border-color:#bdf4ff}
+.photoWrap.tier-godly{background:linear-gradient(90deg,#ff5f6d,#ffc371,#fff27a,#5fe0a0,#5ab8ff,#b18cff,#ff5f6d);background-size:300% 100%;animation:shine 2.4s linear infinite,glowGodly 1.2s ease-in-out infinite}
+.photoWrap.tier-godly img{border-color:#fff}
+.photoRow.withCallout .photoWrap{flex:0 1 54%}
+.photoWrap.contain img{object-fit:contain;background:#1b2530;max-height:34vh}
+.callout{flex:0 1 38%;display:flex;align-items:center;gap:2px}
+.callout .arrow{color:#ff7a00;font-size:2rem;line-height:1;margin-right:-6px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.callout .ctext{display:block;background:linear-gradient(180deg,#ffa53a,#ff6a00);color:#fff;font-weight:900;font-size:clamp(1.15rem,5vw,1.7rem);line-height:1.1;padding:12px 14px;border-radius:18px;border:4px solid #fff;box-shadow:0 5px 0 #b34700,0 0 0 3px #ff6a00;transform:rotate(3deg);text-shadow:0 2px 0 rgba(0,0,0,.25);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-5px)}}
+.cap .pname{font-size:1.25rem;font-weight:900}
+.cap .pspecies{font-size:.85rem;font-weight:800;opacity:.65;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.cap .pfact{font-weight:600}
+.cap .quote{margin:8px auto 0;max-width:30em;padding:10px 14px;border-radius:14px;background:#fff7d6;border:3px dashed #e0a800;font-weight:900;font-size:1.05rem;color:#6b2a00}
+.cap .quote::before{content:"\201C"}.cap .quote::after{content:"\201D"}
+.modal.tier-godly,.modal.tier-mythic{box-shadow:0 10px 0 rgba(8,67,111,.25),0 0 60px 10px rgba(255,200,90,.6),0 24px 60px rgba(0,0,0,.4)}
+.modal.tier-secret{box-shadow:0 10px 0 rgba(8,67,111,.25),0 0 60px 10px rgba(34,211,238,.6),0 24px 60px rgba(0,0,0,.4)}
+.modal.tier-legendary{box-shadow:0 10px 0 rgba(8,67,111,.25),0 0 50px 6px rgba(255,190,40,.55),0 24px 60px rgba(0,0,0,.4)}
+/* collection */
+.collmodal{width:min(760px,100%);text-align:left}
+.collmodal h2{margin:4px 44px 2px 0;color:var(--sea2)}
+.collmodal h2 span{color:var(--coral)}
+.collhint{margin:0 0 10px;opacity:.75;font-weight:600}
+.ctier{margin:14px 0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cnum{font-weight:900}.codds{margin-left:auto;font-size:.8rem;font-weight:700;opacity:.6}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.citem{background:#f1f9fe;border:2px solid #c8e6f5;border-radius:14px;padding:6px;text-align:center;font-size:.78rem;overflow:hidden}
+.citem img{width:100%;height:80px;object-fit:cover;border-radius:10px;display:block}
+.citem .cname{font-weight:900;margin-top:4px;line-height:1.1}
+.citem .cspec{opacity:.65;font-size:.7rem}
+.citem .ctag{margin-top:4px;background:#ff7a00;color:#fff;border-radius:8px;font-weight:900;padding:2px 4px}
+.citem .cquote{margin-top:4px;font-size:.68rem;font-weight:800;color:#6b2a00;background:#fff7d6;border-radius:8px;padding:3px 4px}
+.citem.locked{background:#e3ecf2;border-style:dashed;color:#7a8b98}
+.citem .silh{height:80px;border-radius:10px;background:repeating-linear-gradient(45deg,#cfdbe3,#cfdbe3 8px,#d9e4eb 8px,#d9e4eb 16px);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;color:#8fa2b0}
+.ctier.tier-legendary .citem.got{border-color:#f5b000}.ctier.tier-mythic .citem.got{border-color:#c050f0}.ctier.tier-secret .citem.got{border-color:#22d3ee}.ctier.tier-godly .citem.got{border-color:#ff9f40;background:#fffbe9}
 .bonus h2{margin:6px 0 4px;font-size:clamp(1.4rem,6vw,2rem);color:var(--coral)}
 .vwrap{position:relative;border-radius:18px;overflow:hidden;background:#06324f;margin:10px 0}
 .vwrap video{width:100%;display:block;max-height:50vh;background:#000}
@@ -172,6 +234,7 @@ figcaption{margin-top:6px;font-weight:700}
     <div class="pill">Streak <b id="streak">0</b></div>
     <div class="pill">Solved <b id="completed">0</b></div>
     <div class="pill" id="watchesPill" hidden>Watches <b id="watchesHud">0</b></div>
+    <button class="pill vidbtn" id="collBtn" type="button">Collection <b id="colCount">0/50</b></button>
     <button class="pill vidbtn" id="videosBtn" type="button" hidden>Videos</button>
   </div>
 </header>
@@ -200,7 +263,7 @@ figcaption{margin-top:6px;font-weight:700}
     <div class="progress" id="milestone"></div>
   </section>
 </main>
-<footer>Photos &amp; video from Wikimedia Commons and iNaturalist &middot; <a href="CREDITS.txt" target="_blank" rel="noopener">credits</a></footer>
+<footer>Photos &amp; video from Wikimedia Commons and the game maker &middot; <a href="CREDITS.txt" target="_blank" rel="noopener">credits</a></footer>
 </div>
 
 <!-- reward -->
@@ -241,6 +304,16 @@ figcaption{margin-top:6px;font-weight:700}
       <div class="credit" id="videoCredit">Video: &ldquo;Harbor seal 2024 10 19 03.webm&rdquo; by Alexis Lours, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Wikimedia Commons</div>
     </div>
     <div class="actions" style="justify-content:center"><button class="btn sea" id="bonusDone" type="button">Keep playing!</button></div>
+  </div>
+</div>
+<!-- collection -->
+<div class="overlay" id="collection" hidden role="dialog" aria-modal="true" aria-labelledby="collTitle">
+  <div class="modal collmodal">
+    <button class="closebtn" id="collClose" type="button" aria-label="Close">&times;</button>
+    <h2 id="collTitle">Seal Collection <span id="collTotal">0/50</span></h2>
+    <p class="collhint">Win sentences to pull new pictures. Rarer tiers are harder to find!</p>
+    <div id="collBody"></div>
+    <div class="actions" style="justify-content:center"><button class="btn sea" id="collDone" type="button">Back to the game</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -361,22 +434,669 @@ var SENT=[]; ["easy","medium","hard"].forEach(function(lv){RAW[lv].forEach(funct
 /* ---------------------------------------------------------------
    Pictures (Wikimedia Commons and iNaturalist, see CREDITS.txt)
    --------------------------------------------------------------- */
-var CC_BYSA4={name:"CC BY-SA 4.0",url:"https://creativecommons.org/licenses/by-sa/4.0/"};
-var CC0={name:"CC0 1.0",url:"https://creativecommons.org/publicdomain/zero/1.0/"};
-var PD={name:"Public domain",url:""};
-var ANIMALS=[
- {name:"harbor seal",fact:"Harbor seals can nap underwater and hold their breath for about 30 minutes!",photos:[
-   {src:"images/harbor-seal.jpg",author:"Christian David",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg"}]},
- {name:"sea lion",fact:"Sea lions have little ear flaps and can walk on their big flippers.",photos:[
-   {src:"images/sea-lion.jpg",author:"Rhododendrites",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg"}]},
- {name:"Neil the Seal",hi:"Neil the Seal",fact:"Neil is Tasmania's famous southern elephant seal. He loves to nap on beaches and lawns!",photos:[
-   {src:"images/neil-the-seal.jpg",author:"Peter Shanks",lic:CC0,page:"https://www.inaturalist.org/photos/436625688",via:"iNaturalist"},
-   {src:"images/neil-the-seal-lawn.jpg",author:"george_vaughan",lic:CC0,page:"https://www.inaturalist.org/photos/315475139",via:"iNaturalist"}]},
- {name:"walrus",fact:"A walrus uses its tusks like ice picks to haul itself out of the water.",photos:[
-   {src:"images/walrus.jpg",author:"AWeith",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg"}]},
- {name:"manatee",fact:"Manatees are gentle &ldquo;sea cows&rdquo; that munch on plants all day.",photos:[
-   {src:"images/manatee.jpg",author:"Galen Rathbun (U.S. Fish &amp; Wildlife Service)",lic:PD,page:"https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg"},
-   {src:"images/manatee-2.jpg",author:"Michael Barera",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_November_2022_101_(Manatee_at_Blue_Springs,_Florida).jpg"}]}
+/*RARITY*/
+var TIERS=[
+ {id:"common",label:"Common",pct:42,icon:"\u25CF"},
+ {id:"uncommon",label:"Uncommon",pct:26,icon:"\u25C6"},
+ {id:"rare",label:"Rare",pct:15,icon:"\u2605"},
+ {id:"legendary",label:"Legendary",pct:10,icon:"\u2726"},
+ {id:"mythic",label:"Mythic",pct:4.5,icon:"\u273A"},
+ {id:"secret",label:"Secret",pct:1.8,icon:"\u2736"},
+ {id:"godly",label:"Godly",pct:0.7,icon:"\u269C"}
+];
+var PICS=[
+{
+"id": "common-01",
+"tier": "common",
+"name": "Chill Harbor",
+"species": "Harbor seal",
+"fact": "Harbor seals can nap underwater and hold their breath for about 30 minutes!",
+"src": "images/harbor-seal.jpg",
+"author": "Christian David",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-02",
+"tier": "common",
+"name": "La Jolla Larry",
+"species": "California sea lion",
+"fact": "Sea lions have little ear flaps and can walk on their big flippers.",
+"src": "images/california-sea-lion.jpg",
+"author": "Rhododendrites",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-03",
+"tier": "common",
+"name": "Tusk Time",
+"species": "Walrus",
+"fact": "Walrus tusks are really long teeth, and they use them like ice picks to climb out of the water!",
+"src": "images/tusk-time.jpg",
+"author": "AWeith",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-04",
+"tier": "common",
+"name": "Mama and Little Bean",
+"species": "West Indian manatee",
+"fact": "Manatees are gentle sea cows. A calf stays close to its mom for up to two years.",
+"src": "images/manatee-mama.jpg",
+"author": "Galen Rathbun (U.S. Fish & Wildlife Service)",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-05",
+"tier": "common",
+"name": "Crystal River Selfie",
+"species": "Florida manatee",
+"fact": "Manatees come to warm springs in winter to stay cozy.",
+"src": "images/manatee-selfie.jpg",
+"author": "USFWS Endangered Species",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Endangered_Florida_manatee_(Trichechus_manatus),_Crystal_River_National_Wildlife_Refuge,_Florida_(5104976921).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-06",
+"tier": "common",
+"name": "Periscope Pete",
+"species": "Grey seal",
+"fact": "Grey seals pop their heads up like periscopes to look around.",
+"src": "images/grey-periscope.jpg",
+"author": "Dunpharlain",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Grey_Seal_(Halichoerus_grypus).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-07",
+"tier": "common",
+"name": "Whisker Check",
+"species": "Harbor seal",
+"fact": "A seal's whiskers can feel the tiny wiggles of a fish swimming past.",
+"src": "images/harbor-whiskers.jpg",
+"author": "NasserHalaweh",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Phocidae_Phoca_vitulina,_Tierpark_Neum%C3%BCnster_3.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-08",
+"tier": "common",
+"name": "Steller Stands Tall",
+"species": "Steller sea lion",
+"fact": "Steller sea lions are the biggest sea lions in the world!",
+"src": "images/steller-stand.jpg",
+"author": "ALAN SCHMIERER",
+"lic": "CC0",
+"licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"page": "https://commons.wikimedia.org/wiki/File:SEA_LION,_STELLER_(Eumetopias_jubatus)_(6-21-2016)_out_of_seward,_alaska_(2)_(28758701350).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-09",
+"tier": "common",
+"name": "Smiley Cape",
+"species": "Cape fur seal",
+"fact": "Fur seals have two layers of super thick fur to stay warm.",
+"src": "images/cape-portrait.jpg",
+"author": "Hans Hillewaert",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Arctocephalus_pusillus_2.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "common-10",
+"tier": "common",
+"name": "Log Sitter",
+"species": "Harbor seal pup",
+"fact": "Harbor seal pups can swim just a few hours after they are born!",
+"src": "images/harbor-pup-log.jpg",
+"author": "Vickie J Anderson, http://www.wildlifeimagesupclose.com",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Harbor_Seal_DSC_3652a.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-01",
+"tier": "uncommon",
+"name": "Rock Lounger",
+"species": "Northern fur seal",
+"fact": "Northern fur seals have up to 300,000 hairs per square inch. That is the thickest fur of any animal!",
+"src": "images/northern-fur.jpg",
+"author": "U.S. Fish and Wildlife Service",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Northern_fur_seal_callorhinus_ursinus.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-02",
+"tier": "uncommon",
+"name": "Galapagos Gus",
+"species": "Galapagos sea lion pup",
+"fact": "Galapagos sea lions live right on the beaches and love to play with visitors.",
+"src": "images/galapagos-pup.jpg",
+"author": "E bailey",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lion_pup_(Zalophus_wollebaeki).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-03",
+"tier": "uncommon",
+"name": "Kiwi Cutie",
+"species": "New Zealand fur seal",
+"fact": "Fur seals can spin and turn in the water, like swimming acrobats.",
+"src": "images/nz-fur-seal.jpg",
+"author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+"lic": "CC0",
+"licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"page": "https://commons.wikimedia.org/wiki/File:New_Zealand_Fur_seal.FZ200_(14502532505).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-04",
+"tier": "uncommon",
+"name": "Big Stretch",
+"species": "Antarctic fur seal pup",
+"fact": "Antarctic fur seal pups nap in the tussock grass.",
+"src": "images/antarctic-stretch.jpg",
+"author": "Liam Quinn from Canada",
+"lic": "CC BY-SA 2.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Antarctic_Fur_Seal_pup_stretching_(5723960426).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-05",
+"tier": "uncommon",
+"name": "Snowball",
+"species": "Harp seal whitecoat",
+"fact": "Baby harp seals are born with fluffy white coats that make them nearly invisible on the ice.",
+"src": "images/harp-whitecoat.jpg",
+"author": "Hotel Kaesong",
+"lic": "CC BY-SA 2.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Harp_seal_whitecoat.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-06",
+"tier": "uncommon",
+"name": "Mr. Mustache",
+"species": "Bearded seal",
+"fact": "Bearded seals have long curly whiskers, and they sing eerie songs under the ice!",
+"src": "images/bearded-portrait.jpg",
+"author": "Mike Spindler, U.S. Fish and Wildlife Service",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Bearded_seal_portrait.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-07",
+"tier": "uncommon",
+"name": "Ring Leader",
+"species": "Ringed seal",
+"fact": "Ringed seals are the smallest seals in the Arctic and carve breathing holes in the ice.",
+"src": "images/ringed-osaka.jpg",
+"author": "Kingfisher",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Pusa_hispida_(Osaka_Aquarium_KAIYUKAN).JPG",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-08",
+"tier": "uncommon",
+"name": "Little Big Nose",
+"species": "Southern elephant seal pup",
+"fact": "Southern elephant seals are the biggest seals on Earth!",
+"src": "images/kerguelen-pup.jpg",
+"author": "Antoine Lamielle",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:2020-11_Kerguelen_Islands_-_Southern_elephant_seal_36.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-09",
+"tier": "uncommon",
+"name": "Sleepyhead",
+"species": "Cape fur seal pup",
+"fact": "A fur seal pup naps on warm sand while the colony roars around it.",
+"src": "images/cape-baby-nap.jpg",
+"author": "Giles Laurent",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:014_Baby_cape_fur_seal_sleeping_at_Cape_cross_Photo_by_Giles_Laurent.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "uncommon-10",
+"tier": "uncommon",
+"name": "Ice Bull",
+"species": "Pacific walrus",
+"fact": "A walrus can weigh as much as a small car.",
+"src": "images/walrus-ice-bull.jpg",
+"author": "Joel Garlich-Miller, U.S. Fish and Wildlife Service",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Pacific_Walrus_-_Bull_(8247646168).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-01",
+"tier": "rare",
+"name": "Snoozin' Weddell",
+"species": "Weddell seal",
+"fact": "Weddell seals live farther south than any other mammal, and they can dive over 2,000 feet!",
+"src": "images/weddell-snooze.jpg",
+"author": "Jason Auch",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Weddell_seal_(Leptonychotes_weddellii)_asleep_on_ice.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-02",
+"tier": "rare",
+"name": "Trunk Show",
+"species": "Northern elephant seal",
+"fact": "Male elephant seals have big floppy noses that make roaring sounds even louder.",
+"src": "images/northern-elephant.jpg",
+"author": "Kiloueka",
+"lic": "CC0",
+"licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Northern_Elephant_Seal_(Mirounga_angustirostris).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-03",
+"tier": "rare",
+"name": "Polka Dot Pal",
+"species": "Spotted seal",
+"fact": "Spotted seals wear a speckled coat like a leopard print pajama set.",
+"src": "images/spotted-bering.jpg",
+"author": "jomilo75",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Phoca_largha_Bering_Sea_3.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-04",
+"tier": "rare",
+"name": "Krill Kid",
+"species": "Crabeater seal",
+"fact": "Crabeater seals do not eat crabs. They slurp up krill!",
+"src": "images/crabeater-ice.jpg",
+"author": "François Guerraz",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Lobodon_carcinophagus_on_sea_ice.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-05",
+"tier": "rare",
+"name": "Hooker's Hello",
+"species": "New Zealand sea lion",
+"fact": "The New Zealand sea lion is one of the rarest sea lions in the world.",
+"src": "images/nz-sea-lion.jpg",
+"author": "Karora",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:New_Zealand_Sea_Lion.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-06",
+"tier": "rare",
+"name": "Blue Water Zoomer",
+"species": "Australian fur seal",
+"fact": "Australian fur seals can swim fast enough to chase down their fish lunch.",
+"src": "images/aus-fur-swim.jpg",
+"author": "Ed Dunens",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Australian_Fur_Seal_(32733478864).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-07",
+"tier": "rare",
+"name": "Gentle Giant",
+"species": "West African manatee",
+"fact": "West African manatees live in rivers and coasts from Senegal to Angola.",
+"src": "images/west-african-manatee.jpg",
+"author": "Daiju Azuma",
+"lic": "CC BY-SA 2.5",
+"licUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+"page": "https://commons.wikimedia.org/wiki/File:Trichechus_senegalensis.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-08",
+"tier": "rare",
+"name": "River Buddies",
+"species": "Amazonian manatee",
+"fact": "Amazonian manatees live only in fresh water and cannot go into the ocean.",
+"src": "images/amazonian-manatee.jpg",
+"author": "Alan Kotok",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Manati_amazonico_en_Iquitos.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-09",
+"tier": "rare",
+"name": "Mama Hugs",
+"species": "West Indian manatee",
+"fact": "Manatee moms and calves talk to each other with squeaks.",
+"src": "images/manatee-calf.jpg",
+"author": "Sam Farkas (NOAA Photo Library)",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Mother_manatee_and_calf.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "rare-10",
+"tier": "rare",
+"name": "Walrus Huddle",
+"species": "Pacific walrus",
+"fact": "Walruses love to pile up in giant cuddle puddles on the ice.",
+"src": "images/walrus-huddle.jpg",
+"author": "Togiak National Wildlife Refuge",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Walrus2.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-01",
+"tier": "legendary",
+"name": "Aloha Snoozer",
+"species": "Hawaiian monk seal",
+"fact": "Fewer than 1,500 Hawaiian monk seals are left. They sleep on the warm beaches of Hawaii.",
+"src": "images/hawaiian-sleep.jpg",
+"author": "Jared Wong from USA",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Sleeping_Hawaiian_Monk_Seal_(5639337229).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-02",
+"tier": "legendary",
+"name": "Sandy Dreams",
+"species": "Hawaiian monk seal",
+"fact": "Hawaiian monk seals are one of the rarest seals in the world.",
+"src": "images/hawaiian-close.jpg",
+"author": "E bailey",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Hawaiian_monk_seal_close-up_(Neomonachus_schauinslandi).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-03",
+"tier": "legendary",
+"name": "Greek Gaze",
+"species": "Mediterranean monk seal",
+"fact": "Mediterranean monk seals were known to ancient Greeks as heroes of the sea.",
+"src": "images/med-monk-gaze.jpg",
+"author": "Vasilis drosakis",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:%CE%A4%CE%BF_%CE%B2%CE%BB%CE%AD%CE%BC%CE%BC%CE%B1_%CF%84%CE%B7%CF%82_%CF%86%CF%8E%CE%BA%CE%B9%CE%B1%CF%82.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-04",
+"tier": "legendary",
+"name": "Lake Baikal Nerpa",
+"species": "Baikal seal",
+"fact": "The Baikal seal is the only seal that lives only in a freshwater lake.",
+"src": "images/baikal-nerpa.jpg",
+"author": "Sergey Gabdurakhmanov from Mountain View, USA",
+"lic": "CC BY 2.0",
+"licUrl": "https://creativecommons.org/licenses/by/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Nerpa_(Pusa_sibirica)_(3635255975).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-05",
+"tier": "legendary",
+"name": "Nerpa Face-Off",
+"species": "Baikal seal",
+"fact": "Baikal seals can stay underwater for over an hour!",
+"src": "images/baikal-close.jpg",
+"author": "Brücke-Osteuropa",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Baikal_seal_2.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-06",
+"tier": "legendary",
+"name": "Ribbon Cutting",
+"species": "Ribbon seal",
+"fact": "Ribbon seals have bold white stripes around their necks, tail, and front flippers like racing ribbons.",
+"src": "images/ribbon-male.jpg",
+"author": "Michael Cameron, NOAA/NMFS/AKFSC/NMML",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Male_Ribbon_Sea_Ozernoy_Gulf_Russia.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-07",
+"tier": "legendary",
+"name": "Galapagos Gleam",
+"species": "Galapagos fur seal",
+"fact": "The Galapagos fur seal is the smallest fur seal in the world.",
+"src": "images/galapagos-fur-nap.jpg",
+"author": "User:Jasoncorriveau~enwiki",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Galapagos_fur_seal.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-08",
+"tier": "legendary",
+"name": "Spotted Speedster",
+"species": "Leopard seal",
+"fact": "Leopard seals are Antarctica's top seal predators, and they have a big leopard grin!",
+"src": "images/leopard-seal.jpg",
+"author": "Butterfly voyages - Serge Ouachée",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Leopard_seal_(Hydrurga_leptonyx).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-09",
+"tier": "legendary",
+"name": "Walrus Majesty",
+"species": "Pacific walrus",
+"fact": "Walrus whiskers have more than 400 nerves each. They feel clams in the muddy sea floor!",
+"src": "images/walrus-portrait.jpg",
+"author": "Donna A Dewhurst, U.S. Fish and Wildlife Service",
+"lic": "Public domain",
+"licUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Walrus_animal_male_portrait_odobenus_rosmarus.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "legendary-10",
+"tier": "legendary",
+"name": "Mama Sea Lion",
+"species": "New Zealand sea lion",
+"fact": "Sea lion moms recognize their pups by their special voice and smell.",
+"src": "images/nz-sea-lion-nurse.jpg",
+"author": "Original uploader was Brocken Inaglory",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:New_zealand_sea_lion_nursing.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "mythic-01",
+"tier": "mythic",
+"name": "Mystery Ross",
+"species": "Ross seal",
+"fact": "Ross seals are the rarest and least known Antarctic seals. People hardly ever see them!",
+"src": "images/ross-seal.jpg",
+"author": "Benjamin Viola",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Ommatophoca_rossii_(Ross_Seal),_off_Wilkes_Land,_Antarctica_1.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "mythic-02",
+"tier": "mythic",
+"name": "Cave Pup",
+"species": "Mediterranean monk seal pup",
+"fact": "Monk seal pups are born in sea caves, hidden from the waves.",
+"src": "images/monk-pup-cave.jpg",
+"author": "Melina Marcou",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Monachus_monachus_2.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "mythic-03",
+"tier": "mythic",
+"name": "Racing Stripes",
+"species": "Ribbon seal",
+"fact": "Ribbon seals spend most of their lives at sea and are very hard to find.",
+"src": "images/ribbon-edit.jpg",
+"author": "Bering Land Bridge National Preserve",
+"lic": "CC BY-SA 2.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Ribbon-seal-male_Josh_London_NOAAedit_(16086029928).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "mythic-04",
+"tier": "mythic",
+"name": "Volcano Showdown",
+"species": "Galapagos fur seal",
+"fact": "Galapagos fur seals live on volcanic rocks and bark at their neighbors.",
+"src": "images/galapagos-fur-duel.jpg",
+"author": "© Nicolas Völcker",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:20180808-Gal%C3%A1pagos_fur_seal-12_at_Santiago_(9797).jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "mythic-05",
+"tier": "mythic",
+"name": "Frigate Friends",
+"species": "Hawaiian monk seal",
+"fact": "Hawaiian monk seals are \"living fossils\" that have been around for millions of years.",
+"src": "images/hawaiian-shallows.jpg",
+"author": "MarkSullivan",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Hawaiian_monk_seal_at_French_Frigate_Shoals_03.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "secret-01",
+"tier": "secret",
+"name": "The Great Yawn",
+"species": "Leopard seal",
+"fact": "Yes, seals yawn too, and a leopard seal's yawn shows teeth the size of your thumb!",
+"src": "images/leopard-yawn.jpg",
+"author": "Godot13",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Antarctic_Sound-2016-Brown_Bluff%E2%80%93Leopard_seal_(Hydrurga_leptonyx)_05.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "secret-02",
+"tier": "secret",
+"name": "Mega Mouth",
+"species": "Sea lion",
+"fact": "This sea lion is calling out hello to its friends.",
+"src": "images/sea-lion-roar.jpg",
+"author": "Rafa Esteve",
+"lic": "CC BY-SA 4.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Oceanografic_Sea_Lion_Mouth_01.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "secret-03",
+"tier": "secret",
+"name": "Tired Tilly",
+"species": "Grey seal",
+"fact": "Grey seals open super wide when they yawn and then go right back to sleep.",
+"src": "images/grey-yawn.jpg",
+"author": "Nilfanion",
+"lic": "CC BY-SA 3.0",
+"licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Grey_Seal_yawning_at_Gweek.jpg",
+"via": "Wikimedia Commons"
+},
+{
+"id": "godly-neil",
+"tier": "godly",
+"name": "Neil the Seal",
+"species": "Southern elephant seal",
+"fact": "Neil is Tasmania's famous elephant seal, and he is VERY attached to his traffic cone.",
+"callout": "My Traffic Cone",
+"src": "images/godly-neil.png",
+"author": "Ender",
+"lic": "Photo provided by the game maker",
+"licUrl": "",
+"page": "",
+"via": "the game maker"
+},
+{
+"id": "godly-clyde",
+"tier": "godly",
+"name": "Clyde",
+"species": "Seal",
+"fact": "This seal is Clyde. He robbed an endangered salmon sanctuary.",
+"quote": "This seal is Clyde. He robbed an endangered salmon sanctuary.",
+"src": "images/godly-clyde.png",
+"author": "Ender",
+"lic": "Photo provided by the game maker",
+"licUrl": "",
+"page": "",
+"via": "the game maker"
+}
 ];
 function fallbackSvg(){
   return '<svg class="fallback" viewBox="0 0 320 200" role="img" aria-label="Cute cartoon seal"><rect width="320" height="200" fill="#8fdcfa"/><rect y="130" width="320" height="70" fill="#2aa7de"/>'+
@@ -390,7 +1110,7 @@ function fallbackSvg(){
 var $=function(id){return document.getElementById(id);};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var STORE="sealSentence.v1";
-var saved={completed:0,score:0,best:0,muted:false,watchesLeft:0,unlockedVideos:[]};
+var saved={completed:0,score:0,best:0,muted:false,watchesLeft:0,unlockedVideos:[],collection:{}};
 function load(){ try{ var r=localStorage.getItem(STORE); if(r){var o=JSON.parse(r); for(var k in saved) if(o&&typeof o[k]!=="undefined") saved[k]=o[k];} }catch(e){} }
 function save(){ try{ localStorage.setItem(STORE,JSON.stringify(saved)); }catch(e){} }
 load();
@@ -418,6 +1138,7 @@ var sfx={
   nope:function(){tone(230,0,.18,"triangle",.05);tone(200,.08,.18,"triangle",.04);},
   found:function(){tone(660,0,.14,"sine",.06);tone(880,.1,.2,"sine",.06);},
   hint:function(){tone(520,0,.16,"triangle",.045);tone(440,.12,.22,"triangle",.045);},
+  rare:function(t){var n={legendary:[784,988,1175],mythic:[784,988,1175,1568],secret:[659,830,988,1319,1760],godly:[523,659,784,1047,1319,1568,2093]}[t]||[784,988];n.forEach(function(f,i){tone(f,i*.09,.4,"sine",.05);tone(f*2,i*.09+.02,.3,"triangle",.02);});},
   win:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,i*.1,.4,"triangle",.06);tone(f*2,i*.1+.03,.25,"sine",.02);});},
   bonus:function(){[392,523,659,784,659,784,1047].forEach(function(f,i){tone(f,i*.12,.35,"triangle",.06);});}
 };
@@ -438,6 +1159,7 @@ function updateHud(){
   $("videosBtn").hidden=!unlocked;
   $("watchesPill").hidden=!unlocked;
   if(unlocked) $("watchesHud").textContent=saved.watchesLeft|0;
+  if($("colCount")) $("colCount").textContent=collectionCount()+"/"+PICS.length;
   if($("bonus")&&!$("bonus").hidden) syncVideoUI();
 }
 function say(msg,warn){ hintEl.textContent=msg; hintEl.classList.toggle("warn",!!warn); }
@@ -595,12 +1317,15 @@ function submit(){
 /* ---------------------------------------------------------------
    Celebrations
    --------------------------------------------------------------- */
-var lastPhoto="";
-function pickPhoto(){
-  var a,p,tries=0;
-  do{ a=ANIMALS[Math.floor(Math.random()*ANIMALS.length)]; p=a.photos[Math.floor(Math.random()*a.photos.length)]; tries++; }while(p.src===lastPhoto&&tries<10);
-  lastPhoto=p.src; return {a:a,p:p};
+var TIER_BY_ID={}; TIERS.forEach(function(t){TIER_BY_ID[t.id]=t; t.pics=PICS.filter(function(p){return p.tier===t.id;});});
+var PIC_BY_ID={}; PICS.forEach(function(p){PIC_BY_ID[p.id]=p;});
+function rollTier(r){
+  if(typeof r!=="number") r=Math.random()*100;
+  var acc=0;
+  for(var i=0;i<TIERS.length;i++){ acc+=TIERS[i].pct; if(r<acc) return TIERS[i]; }
+  return TIERS[0];
 }
+function rollPic(){ var t=rollTier(); return t.pics[Math.floor(Math.random()*t.pics.length)]; }
 function fixedHtml(s){
   var out=[];
   s.words.forEach(function(w,i){
@@ -632,22 +1357,55 @@ function win(){
   updateHud();
   $("rewardPoints").textContent="+"+pts+" points"+(perfect?" \u2022 perfect, no wrong tries! Streak "+session.streak:"")+(!perfect?" \u2022 streak reset, you'll get it next time":"");
   $("rewardSentence").innerHTML=fixedHtml(s);
-  var pk=pickPhoto(), fig=$("rewardFig"); fig.innerHTML="";
-  var via=pk.p.via||"Wikimedia Commons";
-  var img=new Image(); img.alt="A photo of "+pk.a.name+" (from "+via+")"; img.decoding="async";
-  img.onerror=function(){ img.replaceWith(fallbackDiv()); };
-  function fallbackDiv(){ var d=document.createElement("div"); d.innerHTML=fallbackSvg(); return d.firstChild; }
-  img.src=pk.p.src; fig.appendChild(img);
-  var cap=document.createElement("figcaption"); cap.innerHTML="Say hi to "+(pk.a.hi||("a "+pk.a.name))+"! "+pk.a.fact; fig.appendChild(cap);
-  var cr=document.createElement("div"); cr.className="credit";
-  cr.innerHTML='Photo: <a href="'+pk.p.page+'" target="_blank" rel="noopener">'+pk.p.author+"</a>, "+(pk.p.lic.url?'<a href="'+pk.p.lic.url+'" target="_blank" rel="noopener">'+pk.p.lic.name+"</a>":pk.p.lic.name)+", via "+via;
-  fig.appendChild(cr);
-  $("reward").hidden=false; $("reward").dataset.animal=pk.a.name; $("reward").dataset.photo=pk.p.src;
+  var pic=rollPic(); recordPic(pic); renderReward(pic);
   say("SEAL OF APPROVAL! Great job!");
-  sfx.win(); confetti(70);
+  sfx.win(); rewardFlair(pic);
   setTimeout(function(){ $("nextBtn").focus(); },50);
   if(saved.completed%50===0){ unlockVideo({silent:true}); pendingBonus=true; setTimeout(function(){ if(pendingBonus) showBonus(); },1400); }
 }
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function fallbackDiv(){ var d=document.createElement("div"); d.innerHTML=fallbackSvg(); return d.firstChild; }
+function renderReward(pic){
+  var fig=$("rewardFig"); fig.innerHTML="";
+  var tier=TIER_BY_ID[pic.tier];
+  var box=$("reward").querySelector(".modal"); box.className="modal tier-"+pic.tier;
+  var badge=el("div","rarity "+pic.tier);
+  badge.appendChild(el("span","ri",tier.icon)); badge.appendChild(el("span","rt",tier.label)); badge.appendChild(el("span","ri",tier.icon));
+  badge.setAttribute("data-tier",pic.tier); badge.id="rarityBadge";
+  fig.appendChild(badge);
+  var odds=el("div","oddsline","Pull chance: "+tier.pct+"%"+" \u2022 "+tier.pics.length+" pictures in this tier");
+  fig.appendChild(odds);
+  var row=el("div","photoRow"+(pic.callout?" withCallout":"")); 
+  var wrap=el("div","photoWrap tier-"+pic.tier+(pic.tier==="godly"?" contain":""));
+  var img=new Image(); img.alt="A photo of "+pic.name+" the "+pic.species.toLowerCase()+" (from "+pic.via+")"; img.decoding="async";
+  img.onerror=function(){ img.replaceWith(fallbackDiv()); };
+  img.src=pic.src; wrap.appendChild(img); row.appendChild(wrap);
+  if(pic.callout){ var c=el("div","callout"); c.id="callout"; c.appendChild(el("span","arrow","\u25C0")); c.appendChild(el("span","ctext",pic.callout)); row.appendChild(c); }
+  fig.appendChild(row);
+  var cap=el("figcaption","cap");
+  var h=el("div","pname",pic.name); cap.appendChild(h);
+  cap.appendChild(el("div","pspecies",pic.species));
+  if(pic.quote){ var q=el("div","quote",pic.quote); q.id="clydeQuote"; cap.appendChild(q); }
+  else cap.appendChild(el("div","pfact",pic.fact));
+  fig.appendChild(cap);
+  var cr=el("div","credit");
+  if(pic.page) cr.innerHTML='Photo: <a href="'+pic.page+'" target="_blank" rel="noopener">'+esc(pic.author)+"</a>, "+(pic.licUrl?'<a href="'+pic.licUrl+'" target="_blank" rel="noopener">'+esc(pic.lic)+"</a>":esc(pic.lic))+", via "+pic.via;
+  else cr.textContent="Photo provided by "+pic.author;
+  fig.appendChild(cr);
+  var r=$("reward"); r.hidden=false; r.dataset.pic=pic.id; r.dataset.tier=pic.tier; r.dataset.animal=pic.species; r.dataset.photo=pic.src;
+}
+function rewardFlair(pic){
+  var n={common:50,uncommon:70,rare:90,legendary:130,mythic:170,secret:200,godly:280}[pic.tier]||70;
+  confetti(n);
+  if(pic.tier==="legendary"||pic.tier==="mythic"||pic.tier==="secret"||pic.tier==="godly") sfx.rare(pic.tier);
+  if(pic.tier==="godly"||pic.tier==="mythic"){ setTimeout(function(){confetti(80);},700); }
+}
+function recordPic(pic){
+  if(!saved.collection||typeof saved.collection!=="object"||Array.isArray(saved.collection)) saved.collection={};
+  saved.collection[pic.id]=(saved.collection[pic.id]|0)+1;
+  save(); updateHud();
+}
+function collectionCount(){ var n=0; PICS.forEach(function(p){ if(saved.collection&&saved.collection[p.id]) n++; }); return n; }
 function closeReward(){ $("reward").hidden=true; }
 
 var OUT_OF_WATCHES="You're out of watches — unlock another video to watch this!";
@@ -847,6 +1605,43 @@ $("bonus").addEventListener("click",function(e){ if(e.target===$("bonus")) close
 $("videosBtn").addEventListener("click",showVideos);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("bonus").hidden) closeBonus(); });
 
+/* collection */
+function renderCollection(){
+  var body=$("collBody"); body.innerHTML="";
+  TIERS.forEach(function(t){
+    var have=t.pics.filter(function(p){return saved.collection&&saved.collection[p.id];}).length;
+    var sec=el("section","ctier tier-"+t.id); sec.setAttribute("data-tier",t.id);
+    var hd=el("div","chead");
+    var b=el("span","rarity small "+t.id); b.appendChild(el("span","ri",t.icon)); b.appendChild(el("span","rt",t.label)); hd.appendChild(b);
+    hd.appendChild(el("span","cnum",have+"/"+t.pics.length)); hd.appendChild(el("span","codds",t.pct+"% odds"));
+    sec.appendChild(hd);
+    var grid=el("div","cgrid");
+    t.pics.forEach(function(p){
+      var n=(saved.collection&&saved.collection[p.id])|0;
+      var c=el("div","citem "+(n?"got":"locked")); c.setAttribute("data-id",p.id);
+      if(n){
+        var im=new Image(); im.alt=p.name; im.loading="lazy"; im.src=p.src; c.appendChild(im);
+        c.appendChild(el("div","cname",p.name));
+        c.appendChild(el("div","cspec",p.species+(n>1?" \u00D7"+n:"")));
+        if(p.callout) c.appendChild(el("div","ctag",p.callout));
+        if(p.quote) c.appendChild(el("div","cquote",p.quote));
+      } else {
+        var ph=el("div","silh","?"); c.appendChild(ph); c.appendChild(el("div","cname","Locked"));
+      }
+      grid.appendChild(c);
+    });
+    sec.appendChild(grid); body.appendChild(sec);
+  });
+  $("collTotal").textContent=collectionCount()+"/"+PICS.length;
+}
+function showCollection(){ renderCollection(); $("collection").hidden=false; }
+function closeCollection(){ $("collection").hidden=true; }
+$("collBtn").addEventListener("click",showCollection);
+$("collClose").addEventListener("click",closeCollection);
+$("collDone").addEventListener("click",closeCollection);
+$("collection").addEventListener("click",function(e){ if(e.target===$("collection")) closeCollection(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("collection").hidden) closeCollection(); });
+
 /* ---------------------------------------------------------------
    Controls
    --------------------------------------------------------------- */
@@ -885,7 +1680,24 @@ window.__ss={
   showVideos:showVideos,
   unlockVideo:function(){ return unlockVideo(); },
   watchVideo:function(id){ return startWatch(id); },
-  animals:ANIMALS,
+  pics:PICS,
+  tiers:TIERS.map(function(t){return {id:t.id,label:t.label,pct:t.pct,count:t.pics.length};}),
+  animals:PICS,
+  poolStats:function(){
+    var by={}; TIERS.forEach(function(t){by[t.id]=t.pics.length;});
+    var w={}; TIERS.forEach(function(t){w[t.id]=t.pct;});
+    var sum=0; TIERS.forEach(function(t){sum+=t.pct;});
+    var ids={},dup=false; PICS.forEach(function(p){ if(ids[p.id]) dup=true; ids[p.id]=1; });
+    return {total:PICS.length,byTier:by,weights:w,weightSum:Math.round(sum*1000)/1000,uniqueIds:!dup,files:PICS.map(function(p){return p.src;}),
+      godly:TIER_BY_ID.godly.pics.map(function(p){return p.name;})};
+  },
+  rollSim:function(n){ var c={}; TIERS.forEach(function(t){c[t.id]=0;}); for(var i=0;i<n;i++) c[rollTier().id]++; return c; },
+  showRewardById:function(id,record){ var p=PIC_BY_ID[id]; if(!p) return false; closeBonus(); $("rewardSentence").innerHTML=fixedHtml(cur.s); $("rewardPoints").textContent="+10 points (QA preview)"; if(record) recordPic(p); renderReward(p); rewardFlair(p); return true; },
+  showRewardByTier:function(tier,record){ var t=TIER_BY_ID[tier]; if(!t) return false; return this.showRewardById(t.pics[Math.floor(Math.random()*t.pics.length)].id,record); },
+  rollOne:function(){ return rollPic().id; },
+  collection:function(){ return {count:collectionCount(),total:PICS.length,raw:JSON.parse(JSON.stringify(saved.collection||{}))}; },
+  showCollection:showCollection,
+  resetCollection:function(){ saved.collection={}; save(); updateHud(); },
   next:nextSentence,
   load:function(id){ closeReward(); loadSentence(SENT[id]); },
   validate:function(){

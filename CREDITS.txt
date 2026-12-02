@@ -3,55 +3,260 @@ Seal of Approval: Sentence Edition - credits
 Game code, sentences, artwork (mascot, UI) and sounds: original, made for this game.
 Sounds are generated live with the Web Audio API (no audio files).
 
-Photos (resized to 960px wide)
+Picture collection: 50 pictures in 7 rarity tiers
 ------------------------------------------------------------------
-images/harbor-seal.jpg
+Common 10 (42%) | Uncommon 10 (26%) | Rare 10 (15%) | Legendary 10 (10%) | Mythic 5 (4.5%) | Secret 3 (1.8%) | Godly 2 (0.7%)
+Photos are real photographs from Wikimedia Commons (resized to 800px wide, JPEG) unless noted.
+The Wikimedia Commons photos were resized/compressed only; the same license applies to the copies.
+
+[COMMON 01] images/harbor-seal.jpg - Chill Harbor (Harbor seal)
   "Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg"
-  by Christian David - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  by Christian David - CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg
 
-images/sea-lion.jpg
+[COMMON 02] images/california-sea-lion.jpg - La Jolla Larry (California sea lion)
   "California sea lion in La Jolla (70568).jpg"
-  by Rhododendrites - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  by Rhododendrites - CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg
 
-images/neil-the-seal.jpg
-  Neil the Seal (southern elephant seal) at Verona Sands, Tasmania, 9 November 2022
-  by Peter Shanks (iNaturalist: botheredbybees) - CC0 1.0 (public domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-  Photo: https://www.inaturalist.org/photos/436625688
-  Observation: https://www.inaturalist.org/observations/244750193
-  A research-grade iNaturalist observation at the same beach on 26 November 2022
-  is explicitly identified as "Neil" (https://www.inaturalist.org/observations/362147045).
-
-images/neil-the-seal-lawn.jpg
-  Neil the Seal on a lawn at Kingston Beach, Tasmania, 20 June 2023
-  by george_vaughan (iNaturalist) - CC0 1.0 (public domain)
-  https://creativecommons.org/publicdomain/zero/1.0/
-  Photo: https://www.inaturalist.org/photos/315475139
-  Observation: https://www.inaturalist.org/observations/181045959
-  The photographer described this elephant seal creating a stir while
-  luxuriating on the lawns at Kingston Beach. Neil is the well-known
-  southern elephant seal who regularly hauls out around Hobart and is
-  widely described as the only male elephant seal visiting Tasmania
-  in recent years.
-
-images/walrus.jpg
+[COMMON 03] images/tusk-time.jpg - Tusk Time (Walrus)
   "Walrus (Odobenus rosmarus) on Svalbard.jpg"
-  by AWeith - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  by AWeith - CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg
 
-images/manatee.jpg
+[COMMON 04] images/manatee-mama.jpg - Mama and Little Bean (West Indian manatee)
   "Manatee with calf.PD - colour corrected.jpg"
   by Galen Rathbun (U.S. Fish & Wildlife Service) - Public domain
   https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg
 
-images/manatee-2.jpg
-  "Milwaukee Public Museum November 2022 101 (Manatee at Blue Springs, Florida).jpg"
-  by Michael Barera - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_November_2022_101_(Manatee_at_Blue_Springs,_Florida).jpg
+[COMMON 05] images/manatee-selfie.jpg - Crystal River Selfie (Florida manatee)
+  "Endangered Florida manatee (Trichechus manatus), Crystal River National Wildlife Refuge, Florida (5104976921).jpg"
+  by USFWS Endangered Species - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Endangered_Florida_manatee_(Trichechus_manatus),_Crystal_River_National_Wildlife_Refuge,_Florida_(5104976921).jpg
 
-(The Wikimedia Commons CC BY-SA photos and the iNaturalist CC0 photos were resized/compressed; no other changes. The same license applies to those copies.)
+[COMMON 06] images/grey-periscope.jpg - Periscope Pete (Grey seal)
+  "Grey Seal (Halichoerus grypus).jpg"
+  by Dunpharlain - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Grey_Seal_(Halichoerus_grypus).jpg
+
+[COMMON 07] images/harbor-whiskers.jpg - Whisker Check (Harbor seal)
+  "Phocidae Phoca vitulina, Tierpark Neumünster 3.jpg"
+  by NasserHalaweh - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Phocidae_Phoca_vitulina,_Tierpark_Neum%C3%BCnster_3.jpg
+
+[COMMON 08] images/steller-stand.jpg - Steller Stands Tall (Steller sea lion)
+  "SEA LION, STELLER (Eumetopias jubatus) (6-21-2016) out of seward, alaska (2) (28758701350).jpg"
+  by ALAN SCHMIERER - CC0
+  https://commons.wikimedia.org/wiki/File:SEA_LION,_STELLER_(Eumetopias_jubatus)_(6-21-2016)_out_of_seward,_alaska_(2)_(28758701350).jpg
+
+[COMMON 09] images/cape-portrait.jpg - Smiley Cape (Cape fur seal)
+  "Arctocephalus pusillus 2.jpg"
+  by Hans Hillewaert - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Arctocephalus_pusillus_2.jpg
+
+[COMMON 10] images/harbor-pup-log.jpg - Log Sitter (Harbor seal pup)
+  "Harbor Seal DSC 3652a.jpg"
+  by Vickie J Anderson, http://www.wildlifeimagesupclose.com - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Harbor_Seal_DSC_3652a.jpg
+
+[UNCOMMON 01] images/northern-fur.jpg - Rock Lounger (Northern fur seal)
+  "Northern fur seal callorhinus ursinus.jpg"
+  by U.S. Fish and Wildlife Service - Public domain
+  https://commons.wikimedia.org/wiki/File:Northern_fur_seal_callorhinus_ursinus.jpg
+
+[UNCOMMON 02] images/galapagos-pup.jpg - Galapagos Gus (Galapagos sea lion pup)
+  "Galápagos sea lion pup (Zalophus wollebaeki).jpg"
+  by E bailey - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_sea_lion_pup_(Zalophus_wollebaeki).jpg
+
+[UNCOMMON 03] images/nz-fur-seal.jpg - Kiwi Cutie (New Zealand fur seal)
+  "New Zealand Fur seal.FZ200 (14502532505).jpg"
+  by Bernard Spragg. NZ from Christchurch, New Zealand - CC0
+  https://commons.wikimedia.org/wiki/File:New_Zealand_Fur_seal.FZ200_(14502532505).jpg
+
+[UNCOMMON 04] images/antarctic-stretch.jpg - Big Stretch (Antarctic fur seal pup)
+  "Antarctic Fur Seal pup stretching (5723960426).jpg"
+  by Liam Quinn from Canada - CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Antarctic_Fur_Seal_pup_stretching_(5723960426).jpg
+
+[UNCOMMON 05] images/harp-whitecoat.jpg - Snowball (Harp seal whitecoat)
+  "Harp seal whitecoat.jpg"
+  by Hotel Kaesong - CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Harp_seal_whitecoat.jpg
+
+[UNCOMMON 06] images/bearded-portrait.jpg - Mr. Mustache (Bearded seal)
+  "Bearded seal portrait.jpg"
+  by Mike Spindler, U.S. Fish and Wildlife Service - Public domain
+  https://commons.wikimedia.org/wiki/File:Bearded_seal_portrait.jpg
+
+[UNCOMMON 07] images/ringed-osaka.jpg - Ring Leader (Ringed seal)
+  "Pusa hispida (Osaka Aquarium KAIYUKAN).JPG"
+  by Kingfisher - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Pusa_hispida_(Osaka_Aquarium_KAIYUKAN).JPG
+
+[UNCOMMON 08] images/kerguelen-pup.jpg - Little Big Nose (Southern elephant seal pup)
+  "2020-11 Kerguelen Islands - Southern elephant seal 36.jpg"
+  by Antoine Lamielle - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2020-11_Kerguelen_Islands_-_Southern_elephant_seal_36.jpg
+
+[UNCOMMON 09] images/cape-baby-nap.jpg - Sleepyhead (Cape fur seal pup)
+  "014 Baby cape fur seal sleeping at Cape cross Photo by Giles Laurent.jpg"
+  by Giles Laurent - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:014_Baby_cape_fur_seal_sleeping_at_Cape_cross_Photo_by_Giles_Laurent.jpg
+
+[UNCOMMON 10] images/walrus-ice-bull.jpg - Ice Bull (Pacific walrus)
+  "Pacific Walrus - Bull (8247646168).jpg"
+  by Joel Garlich-Miller, U.S. Fish and Wildlife Service - Public domain
+  https://commons.wikimedia.org/wiki/File:Pacific_Walrus_-_Bull_(8247646168).jpg
+
+[RARE 01] images/weddell-snooze.jpg - Snoozin' Weddell (Weddell seal)
+  "Weddell seal (Leptonychotes weddellii) asleep on ice.jpg"
+  by Jason Auch - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Weddell_seal_(Leptonychotes_weddellii)_asleep_on_ice.jpg
+
+[RARE 02] images/northern-elephant.jpg - Trunk Show (Northern elephant seal)
+  "Northern Elephant Seal (Mirounga angustirostris).jpg"
+  by Kiloueka - CC0
+  https://commons.wikimedia.org/wiki/File:Northern_Elephant_Seal_(Mirounga_angustirostris).jpg
+
+[RARE 03] images/spotted-bering.jpg - Polka Dot Pal (Spotted seal)
+  "Phoca largha Bering Sea 3.jpg"
+  by jomilo75 - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Phoca_largha_Bering_Sea_3.jpg
+
+[RARE 04] images/crabeater-ice.jpg - Krill Kid (Crabeater seal)
+  "Lobodon carcinophagus on sea ice.jpg"
+  by François Guerraz - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Lobodon_carcinophagus_on_sea_ice.jpg
+
+[RARE 05] images/nz-sea-lion.jpg - Hooker's Hello (New Zealand sea lion)
+  "New Zealand Sea Lion.jpg"
+  by Karora - Public domain
+  https://commons.wikimedia.org/wiki/File:New_Zealand_Sea_Lion.jpg
+
+[RARE 06] images/aus-fur-swim.jpg - Blue Water Zoomer (Australian fur seal)
+  "Australian Fur Seal (32733478864).jpg"
+  by Ed Dunens - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Australian_Fur_Seal_(32733478864).jpg
+
+[RARE 07] images/west-african-manatee.jpg - Gentle Giant (West African manatee)
+  "Trichechus senegalensis.jpg"
+  by Daiju Azuma - CC BY-SA 2.5
+  https://commons.wikimedia.org/wiki/File:Trichechus_senegalensis.jpg
+
+[RARE 08] images/amazonian-manatee.jpg - River Buddies (Amazonian manatee)
+  "Manati amazonico en Iquitos.jpg"
+  by Alan Kotok - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Manati_amazonico_en_Iquitos.jpg
+
+[RARE 09] images/manatee-calf.jpg - Mama Hugs (West Indian manatee)
+  "Mother manatee and calf.jpg"
+  by Sam Farkas (NOAA Photo Library) - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Mother_manatee_and_calf.jpg
+
+[RARE 10] images/walrus-huddle.jpg - Walrus Huddle (Pacific walrus)
+  "Walrus2.jpg"
+  by Togiak National Wildlife Refuge - Public domain
+  https://commons.wikimedia.org/wiki/File:Walrus2.jpg
+
+[LEGENDARY 01] images/hawaiian-sleep.jpg - Aloha Snoozer (Hawaiian monk seal)
+  "Sleeping Hawaiian Monk Seal (5639337229).jpg"
+  by Jared Wong from USA - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Sleeping_Hawaiian_Monk_Seal_(5639337229).jpg
+
+[LEGENDARY 02] images/hawaiian-close.jpg - Sandy Dreams (Hawaiian monk seal)
+  "Hawaiian monk seal close-up (Neomonachus schauinslandi).jpg"
+  by E bailey - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Hawaiian_monk_seal_close-up_(Neomonachus_schauinslandi).jpg
+
+[LEGENDARY 03] images/med-monk-gaze.jpg - Greek Gaze (Mediterranean monk seal)
+  "Το βλέμμα της φώκιας.jpg"
+  by Vasilis drosakis - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:%CE%A4%CE%BF_%CE%B2%CE%BB%CE%AD%CE%BC%CE%BC%CE%B1_%CF%84%CE%B7%CF%82_%CF%86%CF%8E%CE%BA%CE%B9%CE%B1%CF%82.jpg
+
+[LEGENDARY 04] images/baikal-nerpa.jpg - Lake Baikal Nerpa (Baikal seal)
+  "Nerpa (Pusa sibirica) (3635255975).jpg"
+  by Sergey Gabdurakhmanov from Mountain View, USA - CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Nerpa_(Pusa_sibirica)_(3635255975).jpg
+
+[LEGENDARY 05] images/baikal-close.jpg - Nerpa Face-Off (Baikal seal)
+  "Baikal seal 2.jpg"
+  by Brücke-Osteuropa - Public domain
+  https://commons.wikimedia.org/wiki/File:Baikal_seal_2.jpg
+
+[LEGENDARY 06] images/ribbon-male.jpg - Ribbon Cutting (Ribbon seal)
+  "Male Ribbon Sea Ozernoy Gulf Russia.jpg"
+  by Michael Cameron, NOAA/NMFS/AKFSC/NMML - Public domain
+  https://commons.wikimedia.org/wiki/File:Male_Ribbon_Sea_Ozernoy_Gulf_Russia.jpg
+
+[LEGENDARY 07] images/galapagos-fur-nap.jpg - Galapagos Gleam (Galapagos fur seal)
+  "Galapagos fur seal.jpg"
+  by User:Jasoncorriveau~enwiki - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Galapagos_fur_seal.jpg
+
+[LEGENDARY 08] images/leopard-seal.jpg - Spotted Speedster (Leopard seal)
+  "Leopard seal (Hydrurga leptonyx).jpg"
+  by Butterfly voyages - Serge Ouachée - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Leopard_seal_(Hydrurga_leptonyx).jpg
+
+[LEGENDARY 09] images/walrus-portrait.jpg - Walrus Majesty (Pacific walrus)
+  "Walrus animal male portrait odobenus rosmarus.jpg"
+  by Donna A Dewhurst, U.S. Fish and Wildlife Service - Public domain
+  https://commons.wikimedia.org/wiki/File:Walrus_animal_male_portrait_odobenus_rosmarus.jpg
+
+[LEGENDARY 10] images/nz-sea-lion-nurse.jpg - Mama Sea Lion (New Zealand sea lion)
+  "New zealand sea lion nursing.jpg"
+  by Original uploader was Brocken Inaglory - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:New_zealand_sea_lion_nursing.jpg
+
+[MYTHIC 01] images/ross-seal.jpg - Mystery Ross (Ross seal)
+  "Ommatophoca rossii (Ross Seal), off Wilkes Land, Antarctica 1.jpg"
+  by Benjamin Viola - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ommatophoca_rossii_(Ross_Seal),_off_Wilkes_Land,_Antarctica_1.jpg
+
+[MYTHIC 02] images/monk-pup-cave.jpg - Cave Pup (Mediterranean monk seal pup)
+  "Monachus monachus 2.jpg"
+  by Melina Marcou - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Monachus_monachus_2.jpg
+
+[MYTHIC 03] images/ribbon-edit.jpg - Racing Stripes (Ribbon seal)
+  "Ribbon-seal-male Josh London NOAAedit (16086029928).jpg"
+  by Bering Land Bridge National Preserve - CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Ribbon-seal-male_Josh_London_NOAAedit_(16086029928).jpg
+
+[MYTHIC 04] images/galapagos-fur-duel.jpg - Volcano Showdown (Galapagos fur seal)
+  "20180808-Galápagos fur seal-12 at Santiago (9797).jpg"
+  by © Nicolas Völcker - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:20180808-Gal%C3%A1pagos_fur_seal-12_at_Santiago_(9797).jpg
+
+[MYTHIC 05] images/hawaiian-shallows.jpg - Frigate Friends (Hawaiian monk seal)
+  "Hawaiian monk seal at French Frigate Shoals 03.jpg"
+  by MarkSullivan - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Hawaiian_monk_seal_at_French_Frigate_Shoals_03.jpg
+
+[SECRET 01] images/leopard-yawn.jpg - The Great Yawn (Leopard seal)
+  "Antarctic Sound-2016-Brown Bluff–Leopard seal (Hydrurga leptonyx) 05.jpg"
+  by Godot13 - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Antarctic_Sound-2016-Brown_Bluff%E2%80%93Leopard_seal_(Hydrurga_leptonyx)_05.jpg
+
+[SECRET 02] images/sea-lion-roar.jpg - Mega Mouth (Sea lion)
+  "Oceanografic Sea Lion Mouth 01.jpg"
+  by Rafa Esteve - CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Oceanografic_Sea_Lion_Mouth_01.jpg
+
+[SECRET 03] images/grey-yawn.jpg - Tired Tilly (Grey seal)
+  "Grey Seal yawning at Gweek.jpg"
+  by Nilfanion - CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Grey_Seal_yawning_at_Gweek.jpg
+
+[GODLY 01] images/godly-neil.png - Neil the Seal (southern elephant seal), with "My Traffic Cone"
+  Photo provided by the game maker (Ender); used with permission in this game. Not resized.
+  (Swap-in file: replace images/godly-neil.png to change this picture.)
+
+[GODLY 02] images/godly-clyde.png - Clyde
+  Photo provided by the game maker (Ender); used with permission in this game. Not resized.
+  Card text: "This seal is Clyde. He robbed an endangered salmon sanctuary."
+  (Swap-in file: replace images/godly-clyde.png to change this picture.)
 
 Video
 -----
