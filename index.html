@@ -176,7 +176,7 @@ figcaption{margin-top:6px;font-weight:700}
     <div class="progress" id="milestone"></div>
   </section>
 </main>
-<footer>Photos &amp; video from Wikimedia Commons &middot; <a href="CREDITS.txt" target="_blank" rel="noopener">credits</a></footer>
+<footer>Photos &amp; video from Wikimedia Commons and iNaturalist &middot; <a href="CREDITS.txt" target="_blank" rel="noopener">credits</a></footer>
 </div>
 
 <!-- reward -->
@@ -329,17 +329,19 @@ function parse(src,level,id){
 var SENT=[]; ["easy","medium","hard"].forEach(function(lv){RAW[lv].forEach(function(s){SENT.push(parse(s,lv,SENT.length));});});
 
 /* ---------------------------------------------------------------
-   Pictures (Wikimedia Commons, see CREDITS.txt)
+   Pictures (Wikimedia Commons and iNaturalist, see CREDITS.txt)
    --------------------------------------------------------------- */
 var CC_BYSA4={name:"CC BY-SA 4.0",url:"https://creativecommons.org/licenses/by-sa/4.0/"};
+var CC0={name:"CC0 1.0",url:"https://creativecommons.org/publicdomain/zero/1.0/"};
 var PD={name:"Public domain",url:""};
 var ANIMALS=[
  {name:"harbor seal",fact:"Harbor seals can nap underwater and hold their breath for about 30 minutes!",photos:[
    {src:"images/harbor-seal.jpg",author:"Christian David",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg"}]},
  {name:"sea lion",fact:"Sea lions have little ear flaps and can walk on their big flippers.",photos:[
    {src:"images/sea-lion.jpg",author:"Rhododendrites",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg"}]},
- {name:"elephant seal",fact:"Elephant seals can dive deeper than a skyscraper is tall!",photos:[
-   {src:"images/elephant-seal.jpg",author:"Rhododendrites",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Elephant_seals_at_Ano_Nuevo_(91604).jpg"}]},
+ {name:"Neil the Seal",hi:"Neil the Seal",fact:"Neil is Tasmania's famous southern elephant seal. He loves to nap on beaches and lawns!",photos:[
+   {src:"images/neil-the-seal.jpg",author:"Peter Shanks",lic:CC0,page:"https://www.inaturalist.org/photos/436625688",via:"iNaturalist"},
+   {src:"images/neil-the-seal-lawn.jpg",author:"george_vaughan",lic:CC0,page:"https://www.inaturalist.org/photos/315475139",via:"iNaturalist"}]},
  {name:"walrus",fact:"A walrus uses its tusks like ice picks to haul itself out of the water.",photos:[
    {src:"images/walrus.jpg",author:"AWeith",lic:CC_BYSA4,page:"https://commons.wikimedia.org/wiki/File:Walrus_(Odobenus_rosmarus)_on_Svalbard.jpg"}]},
  {name:"manatee",fact:"Manatees are gentle &ldquo;sea cows&rdquo; that munch on plants all day.",photos:[
@@ -596,13 +598,14 @@ function win(){
   $("rewardPoints").textContent="+"+pts+" points"+(perfect?" \u2022 perfect, no wrong tries! Streak "+session.streak:"")+(!perfect?" \u2022 streak reset, you'll get it next time":"");
   $("rewardSentence").innerHTML=fixedHtml(s);
   var pk=pickPhoto(), fig=$("rewardFig"); fig.innerHTML="";
-  var img=new Image(); img.alt="A "+pk.a.name+" (photo from Wikimedia Commons)"; img.decoding="async";
+  var via=pk.p.via||"Wikimedia Commons";
+  var img=new Image(); img.alt="A photo of "+pk.a.name+" (from "+via+")"; img.decoding="async";
   img.onerror=function(){ img.replaceWith(fallbackDiv()); };
   function fallbackDiv(){ var d=document.createElement("div"); d.innerHTML=fallbackSvg(); return d.firstChild; }
   img.src=pk.p.src; fig.appendChild(img);
-  var cap=document.createElement("figcaption"); cap.innerHTML="Say hi to a "+pk.a.name+"! "+pk.a.fact; fig.appendChild(cap);
+  var cap=document.createElement("figcaption"); cap.innerHTML="Say hi to "+(pk.a.hi||("a "+pk.a.name))+"! "+pk.a.fact; fig.appendChild(cap);
   var cr=document.createElement("div"); cr.className="credit";
-  cr.innerHTML='Photo: <a href="'+pk.p.page+'" target="_blank" rel="noopener">'+pk.p.author+"</a>, "+(pk.p.lic.url?'<a href="'+pk.p.lic.url+'" target="_blank" rel="noopener">'+pk.p.lic.name+"</a>":pk.p.lic.name)+", via Wikimedia Commons";
+  cr.innerHTML='Photo: <a href="'+pk.p.page+'" target="_blank" rel="noopener">'+pk.p.author+"</a>, "+(pk.p.lic.url?'<a href="'+pk.p.lic.url+'" target="_blank" rel="noopener">'+pk.p.lic.name+"</a>":pk.p.lic.name)+", via "+via;
   fig.appendChild(cr);
   $("reward").hidden=false; $("reward").dataset.animal=pk.a.name; $("reward").dataset.photo=pk.p.src;
   say("SEAL OF APPROVAL! Great job!");
@@ -670,6 +673,7 @@ window.__ss={
   },
   setCompleted:function(n){ saved.completed=Math.max(0,n|0); save(); updateHud(); return saved.completed; },
   showBonus:showBonus,
+  animals:ANIMALS,
   next:nextSentence,
   load:function(id){ closeReward(); loadSentence(SENT[id]); },
   validate:function(){

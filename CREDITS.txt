@@ -3,7 +3,7 @@ Seal of Approval: Sentence Edition - credits
 Game code, sentences, artwork (mascot, UI) and sounds: original, made for this game.
 Sounds are generated live with the Web Audio API (no audio files).
 
-Photos (downloaded from Wikimedia Commons, resized to 960px wide)
+Photos (resized to 960px wide)
 ------------------------------------------------------------------
 images/harbor-seal.jpg
   "Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg"
@@ -15,10 +15,26 @@ images/sea-lion.jpg
   by Rhododendrites - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
   https://commons.wikimedia.org/wiki/File:California_sea_lion_in_La_Jolla_(70568).jpg
 
-images/elephant-seal.jpg
-  "Elephant seals at Ano Nuevo (91604).jpg"
-  by Rhododendrites - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  https://commons.wikimedia.org/wiki/File:Elephant_seals_at_Ano_Nuevo_(91604).jpg
+images/neil-the-seal.jpg
+  Neil the Seal (southern elephant seal) at Verona Sands, Tasmania, 9 November 2022
+  by Peter Shanks (iNaturalist: botheredbybees) - CC0 1.0 (public domain)
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Photo: https://www.inaturalist.org/photos/436625688
+  Observation: https://www.inaturalist.org/observations/244750193
+  A research-grade iNaturalist observation at the same beach on 26 November 2022
+  is explicitly identified as "Neil" (https://www.inaturalist.org/observations/362147045).
+
+images/neil-the-seal-lawn.jpg
+  Neil the Seal on a lawn at Kingston Beach, Tasmania, 20 June 2023
+  by george_vaughan (iNaturalist) - CC0 1.0 (public domain)
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Photo: https://www.inaturalist.org/photos/315475139
+  Observation: https://www.inaturalist.org/observations/181045959
+  The photographer described this elephant seal creating a stir while
+  luxuriating on the lawns at Kingston Beach. Neil is the well-known
+  southern elephant seal who regularly hauls out around Hobart and is
+  widely described as the only male elephant seal visiting Tasmania
+  in recent years.
 
 images/walrus.jpg
   "Walrus (Odobenus rosmarus) on Svalbard.jpg"
@@ -35,7 +51,7 @@ images/manatee-2.jpg
   by Michael Barera - CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
   https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_November_2022_101_(Manatee_at_Blue_Springs,_Florida).jpg
 
-(The CC BY-SA photos were resized/compressed; no other changes. The same license applies to those copies.)
+(The Wikimedia Commons CC BY-SA photos and the iNaturalist CC0 photos were resized/compressed; no other changes. The same license applies to those copies.)
 
 Video
 -----
