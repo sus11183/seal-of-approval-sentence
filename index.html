@@ -123,6 +123,28 @@ figcaption{margin-top:6px;font-weight:700}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
+
+.vidbtn{cursor:pointer;border:0;font:inherit}
+.vidbtn:hover{filter:brightness(1.06)}
+.watchmeter{display:inline-flex;align-items:center;gap:8px;background:#e9f8ff;border:2px solid #b7e6fa;border-radius:999px;padding:6px 16px;font-weight:800;margin:8px 0;font-size:1.05rem}
+.watchmeter b{color:var(--sea2);font-size:1.15em}
+.watchmeter.empty{background:#ffecec;border-color:#f6a3a8;color:var(--bad)}
+.watchmeter.empty b{color:var(--bad)}
+.vlist{display:flex;flex-direction:column;gap:8px;margin:10px 0;text-align:left}
+.vitem{display:flex;align-items:center;gap:10px;background:#eef7fc;border:2px solid #c2dcea;border-radius:16px;padding:8px}
+.vitem img{width:76px;height:54px;object-fit:cover;border-radius:10px;background:#06324f;flex:none;border:2px solid #d9f2ff}
+.vitem .vmeta{flex:1;min-width:0}
+.vitem .vmeta strong{display:block;font-size:1rem}
+.vitem .vmeta span{font-size:.8rem;opacity:.75}
+.vitem .btn{padding:8px 14px;font-size:.95rem;margin:0;flex:none}
+.vblocked{display:none;background:#ffecec;border:2px solid #f6a3a8;color:var(--bad);border-radius:14px;padding:10px 12px;font-weight:800;margin:8px 0}
+.vblocked.show{display:block}
+.vplayer{display:none;margin:8px 0 0}
+.vplayer.on{display:block}
+.vwrap.locked video{filter:brightness(.7)}
+.vend{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(6,50,80,.5);color:#fff;font-weight:800;padding:12px}
+.vend[hidden]{display:none}
+.stamp[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -149,6 +171,8 @@ figcaption{margin-top:6px;font-weight:700}
     <div class="pill">Score <b id="score">0</b></div>
     <div class="pill">Streak <b id="streak">0</b></div>
     <div class="pill">Solved <b id="completed">0</b></div>
+    <div class="pill" id="watchesPill" hidden>Watches <b id="watchesHud">0</b></div>
+    <button class="pill vidbtn" id="videosBtn" type="button" hidden>Videos</button>
   </div>
 </header>
 
@@ -195,21 +219,27 @@ figcaption{margin-top:6px;font-weight:700}
   </div>
 </div>
 
-<!-- bonus video -->
+<!-- bonus / unlocked videos -->
 <div class="overlay" id="bonus" hidden role="dialog" aria-modal="true" aria-labelledby="bonusTitle">
   <div class="modal bonus">
-    <button class="closebtn" id="bonusClose" type="button" aria-label="Close video">&times;</button>
-    <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/><circle cx="50" cy="50" r="30" fill="#2aa7de"/><text x="50" y="60" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Trebuchet MS,sans-serif">50</text></svg>
+    <button class="closebtn" id="bonusClose" type="button" aria-label="Close videos">&times;</button>
+    <svg class="stamp" id="bonusStamp" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/><circle cx="50" cy="50" r="30" fill="#2aa7de"/><text x="50" y="60" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Trebuchet MS,sans-serif">50</text></svg>
     <h2 id="bonusTitle">BONUS TIME!</h2>
-    <div id="bonusMsg" style="font-weight:700">You solved 50 sentences! Enjoy a little seal.</div>
-    <div class="vwrap">
-      <video id="bonusVideo" muted playsinline loop preload="none" poster="images/harbor-seal.jpg">
-        <source src="videos/harbor-seal.webm" type="video/webm">
-        <source src="videos/harbor-seal.mp4" type="video/mp4">
-      </video>
-      <button class="playbtn" id="bonusPlay" type="button" aria-label="Play video">&#9654;</button>
+    <div id="bonusMsg" style="font-weight:700">You unlocked a new seal video and got 2 watches!</div>
+    <div class="watchmeter" id="watchMeter" aria-live="polite">Watches left: <b id="watchCount">0</b></div>
+    <div class="vlist" id="videoList"></div>
+    <div class="vblocked" id="videoBlocked" role="status">You're out of watches — unlock another video to watch this!</div>
+    <div class="vplayer" id="videoPlayer">
+      <div class="vwrap" id="vwrap">
+        <video id="bonusVideo" muted playsinline preload="none" poster="images/harbor-seal.jpg" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture>
+          <source src="videos/harbor-seal.webm" type="video/webm">
+          <source src="videos/harbor-seal.mp4" type="video/mp4">
+        </video>
+        <button class="playbtn" id="bonusPlay" type="button" aria-label="Play video" hidden>&#9654;</button>
+        <div class="vend" id="videoEnd" hidden>Watch finished</div>
+      </div>
+      <div class="credit" id="videoCredit">Video: &ldquo;Harbor seal 2024 10 19 03.webm&rdquo; by Alexis Lours, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Wikimedia Commons</div>
     </div>
-    <div class="credit">Video: &ldquo;Harbor seal 2024 10 19 03.webm&rdquo; by Alexis Lours, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Wikimedia Commons</div>
     <div class="actions" style="justify-content:center"><button class="btn sea" id="bonusDone" type="button">Keep playing!</button></div>
   </div>
 </div>
@@ -360,7 +390,7 @@ function fallbackSvg(){
 var $=function(id){return document.getElementById(id);};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var STORE="sealSentence.v1";
-var saved={completed:0,score:0,best:0,muted:false};
+var saved={completed:0,score:0,best:0,muted:false,watchesLeft:0,unlockedVideos:[]};
 function load(){ try{ var r=localStorage.getItem(STORE); if(r){var o=JSON.parse(r); for(var k in saved) if(o&&typeof o[k]!=="undefined") saved[k]=o[k];} }catch(e){} }
 function save(){ try{ localStorage.setItem(STORE,JSON.stringify(saved)); }catch(e){} }
 load();
@@ -404,6 +434,11 @@ function updateHud(){
   var left=50-(saved.completed%50);
   $("milestone").textContent="Seal video bonus in "+left+" sentence"+(left===1?"":"s");
   $("mute").textContent="Sound: "+(saved.muted?"off":"on"); $("mute").setAttribute("aria-pressed",String(!!saved.muted));
+  var unlocked=saved.unlockedVideos&&saved.unlockedVideos.length;
+  $("videosBtn").hidden=!unlocked;
+  $("watchesPill").hidden=!unlocked;
+  if(unlocked) $("watchesHud").textContent=saved.watchesLeft|0;
+  if($("bonus")&&!$("bonus").hidden) syncVideoUI();
 }
 function say(msg,warn){ hintEl.textContent=msg; hintEl.classList.toggle("warn",!!warn); }
 function pool(){ return SENT.filter(function(s){return filter==="mix"||s.level===filter;}); }
@@ -611,32 +646,205 @@ function win(){
   say("SEAL OF APPROVAL! Great job!");
   sfx.win(); confetti(70);
   setTimeout(function(){ $("nextBtn").focus(); },50);
-  if(saved.completed%50===0){ pendingBonus=true; setTimeout(function(){ if(pendingBonus) showBonus(); },1400); }
+  if(saved.completed%50===0){ unlockVideo({silent:true}); pendingBonus=true; setTimeout(function(){ if(pendingBonus) showBonus(); },1400); }
 }
 function closeReward(){ $("reward").hidden=true; }
 
+var OUT_OF_WATCHES="You're out of watches — unlock another video to watch this!";
+var VIDEO_CATALOG=[
+  {key:"harbor-seal",title:"Harbor seal",poster:"images/harbor-seal.jpg",
+   sources:[{src:"videos/harbor-seal.webm",type:"video/webm"},{src:"videos/harbor-seal.mp4",type:"video/mp4"}],
+   creditHtml:"Video: &ldquo;Harbor seal 2024 10 19 03.webm&rdquo; by Alexis Lours, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, via Wikimedia Commons"}
+];
+function catalogVideo(key){ for(var i=0;i<VIDEO_CATALOG.length;i++) if(VIDEO_CATALOG[i].key===key) return VIDEO_CATALOG[i]; return VIDEO_CATALOG[0]; }
+function nextVideoKey(n){ return VIDEO_CATALOG[(Math.max(1,n)-1)%VIDEO_CATALOG.length].key; }
+function migrateVideos(){
+  if(!Array.isArray(saved.unlockedVideos)) saved.unlockedVideos=[];
+  saved.watchesLeft=Math.max(0, saved.watchesLeft|0);
+  var earned=Math.floor((saved.completed|0)/50);
+  if(earned>0 && saved.unlockedVideos.length===0){
+    for(var i=0;i<earned;i++) saved.unlockedVideos.push({id:i+1,key:nextVideoKey(i+1),at:(i+1)*50});
+    saved.watchesLeft=earned*2;
+    save();
+  }
+}
+migrateVideos();
+var watchActive=false, activeUnlockId=null, videoUiMode="bonus", watchFinished=false;
+function nextUnlockId(){ var m=0; saved.unlockedVideos.forEach(function(v){ if((v.id|0)>m) m=v.id|0; }); return m+1; }
+function unlockVideo(opts){
+  opts=opts||{};
+  var id=nextUnlockId();
+  var entry={id:id,key:nextVideoKey(id),at:saved.completed|0};
+  saved.unlockedVideos.push(entry);
+  saved.watchesLeft=(saved.watchesLeft|0)+2;
+  save();
+  updateHud();
+  if(!opts.silent) showBonus();
+  return entry;
+}
+function loadVideoSources(v,meta){
+  if(v.dataset.key===meta.key && v.querySelector("source")) return;
+  try{v.pause();}catch(e){}
+  v.dataset.key=meta.key;
+  v.setAttribute("poster",meta.poster);
+  v.innerHTML="";
+  meta.sources.forEach(function(s){ var el=document.createElement("source"); el.src=s.src; el.type=s.type; v.appendChild(el); });
+  try{v.load();}catch(e){}
+}
+function stopPlayer(reset){
+  var v=$("bonusVideo");
+  try{v.pause();}catch(e){}
+  watchActive=false;
+  if(reset){ activeUnlockId=null; watchFinished=false; try{v.currentTime=0;}catch(e){} }
+}
+function showBlocked(){
+  var el=$("videoBlocked");
+  el.textContent=OUT_OF_WATCHES;
+  el.classList.add("show");
+}
+function startWatch(id){
+  id=id|0;
+  if((saved.watchesLeft|0)<=0){ showBlocked(); syncVideoUI(); return false; }
+  var entry=null;
+  saved.unlockedVideos.forEach(function(v){ if((v.id|0)===id) entry=v; });
+  if(!entry) return false;
+  saved.watchesLeft=(saved.watchesLeft|0)-1;
+  save();
+  watchActive=true;
+  watchFinished=false;
+  activeUnlockId=id;
+  var meta=catalogVideo(entry.key);
+  var v=$("bonusVideo");
+  v.controls=false; v.loop=false; v.muted=true;
+  loadVideoSources(v,meta);
+  $("videoPlayer").classList.add("on");
+  $("videoCredit").innerHTML=meta.creditHtml;
+  $("videoBlocked").classList.remove("show");
+  $("videoEnd").hidden=true;
+  $("vwrap").classList.remove("locked");
+  try{v.currentTime=0;}catch(e){}
+  var p; try{ p=v.play(); }catch(e){}
+  if(p&&p.catch) p.catch(function(){ syncVideoUI(); });
+  updateHud();
+  syncVideoUI();
+  return true;
+}
+function toggleActiveWatch(){
+  var v=$("bonusVideo");
+  if(!watchActive) return;
+  if(v.paused){ v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  else v.pause();
+}
+function syncVideoUI(){
+  if(!$("watchMeter")) return;
+  var left=saved.watchesLeft|0;
+  $("watchCount").textContent=left;
+  $("watchMeter").classList.toggle("empty",left<=0);
+  if(left>0) $("videoBlocked").classList.remove("show");
+  if(saved.unlockedVideos&&saved.unlockedVideos.length) $("watchesHud").textContent=left;
+  var v=$("bonusVideo"), play=$("bonusPlay"), vend=$("videoEnd"), wrap=$("vwrap");
+  if(watchActive){
+    play.hidden=!v.paused;
+    vend.hidden=true;
+    wrap.classList.remove("locked");
+  } else {
+    play.hidden=true;
+    wrap.classList.add("locked");
+    if(activeUnlockId!=null && watchFinished){ vend.hidden=false; vend.textContent="Watch finished"; }
+    else vend.hidden=true;
+  }
+  renderVideoList();
+}
+function renderVideoList(){
+  var list=$("videoList"); if(!list) return;
+  list.innerHTML="";
+  var v=$("bonusVideo");
+  saved.unlockedVideos.forEach(function(entry,idx){
+    var meta=catalogVideo(entry.key);
+    var item=document.createElement("div");
+    item.className="vitem"; item.dataset.id=String(entry.id);
+    var img=document.createElement("img"); img.src=meta.poster; img.alt="";
+    var info=document.createElement("div"); info.className="vmeta";
+    var sub="Bonus video "+(idx+1);
+    if((entry.at|0)>0) sub+=" · Unlocked at "+entry.at+" sentences";
+    info.innerHTML="<strong></strong><span></span>";
+    info.querySelector("strong").textContent=meta.title;
+    info.querySelector("span").textContent=sub;
+    var btn=document.createElement("button"); btn.type="button";
+    var isThis=watchActive && activeUnlockId===(entry.id|0);
+    var finished=!watchActive && watchFinished && activeUnlockId===(entry.id|0);
+    if(isThis){ btn.className="btn sea"; btn.textContent=v.paused?"Resume":"Pause"; btn.addEventListener("click",toggleActiveWatch); }
+    else {
+      btn.className=(saved.watchesLeft|0)>0?"btn sea":"btn ghost";
+      btn.textContent=finished?"Replay":"Watch";
+      btn.addEventListener("click",function(){ startWatch(entry.id); });
+    }
+    item.appendChild(img); item.appendChild(info); item.appendChild(btn);
+    list.appendChild(item);
+  });
+}
 function showBonus(){
   pendingBonus=false;
-  var v=$("bonusVideo"); $("bonus").hidden=false;
-  $("bonusMsg").textContent="You've solved "+saved.completed+" sentences! Enjoy a little seal.";
+  videoUiMode="bonus";
+  $("bonusStamp").hidden=false;
+  $("bonusTitle").textContent="BONUS TIME!";
+  var msg="You unlocked a new seal video and got 2 more watches.";
+  if((saved.completed|0)>0) msg="You've solved "+saved.completed+" sentences! "+msg;
+  $("bonusMsg").textContent=msg;
+  stopPlayer(true);
+  $("videoPlayer").classList.remove("on");
+  $("videoBlocked").classList.remove("show");
+  $("bonusDone").textContent="Keep playing!";
+  $("bonus").hidden=false;
   sfx.bonus(); confetti(40);
-  v.muted=true; v.currentTime=0;
-  var p; try{ p=v.play(); }catch(e){}
-  if(p&&p.catch) p.catch(function(){ syncPlayBtn(); });
-  syncPlayBtn();
+  syncVideoUI();
 }
-function syncPlayBtn(){ var v=$("bonusVideo"); $("bonusPlay").hidden=!v.paused; }
+function showVideos(){
+  if(!saved.unlockedVideos.length) return;
+  videoUiMode="library";
+  $("bonusStamp").hidden=true;
+  $("bonusTitle").textContent="Seal Videos";
+  $("bonusMsg").textContent="Pick an unlocked video to watch. Each play uses 1 watch.";
+  $("videoBlocked").classList.remove("show");
+  $("bonusDone").textContent="Close";
+  stopPlayer(true);
+  $("videoPlayer").classList.remove("on");
+  $("bonus").hidden=false;
+  syncVideoUI();
+}
 function closeBonus(){
-  var v=$("bonusVideo"); try{v.pause();}catch(e){}
-  $("bonus").hidden=true; syncPlayBtn();
+  stopPlayer(false);
+  $("bonus").hidden=true;
   if(!$("reward").hidden) setTimeout(function(){$("nextBtn").focus();},30);
 }
-$("bonusPlay").addEventListener("click",function(){ var v=$("bonusVideo"); v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
-$("bonusVideo").addEventListener("click",function(){ var v=$("bonusVideo"); if(v.paused){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else v.pause(); });
-["play","pause","playing","ended"].forEach(function(ev){ $("bonusVideo").addEventListener(ev,syncPlayBtn); });
+$("bonusPlay").addEventListener("click",function(){
+  if(!watchActive){
+    if(activeUnlockId!=null && (saved.watchesLeft|0)>0) startWatch(activeUnlockId);
+    else if((saved.watchesLeft|0)<=0) showBlocked();
+    return;
+  }
+  var v=$("bonusVideo"); v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){});
+});
+$("bonusVideo").addEventListener("click",function(){
+  if(!watchActive){ if((saved.watchesLeft|0)<=0) showBlocked(); return; }
+  toggleActiveWatch();
+});
+$("bonusVideo").addEventListener("play",function(){
+  if(!watchActive){ try{ this.pause(); }catch(e){} if((saved.watchesLeft|0)<=0) showBlocked(); }
+  syncVideoUI();
+});
+["pause","playing"].forEach(function(ev){ $("bonusVideo").addEventListener(ev,syncVideoUI); });
+$("bonusVideo").addEventListener("ended",function(){
+  watchActive=false;
+  watchFinished=true;
+  try{ this.pause(); }catch(e){}
+  syncVideoUI();
+});
+$("bonusVideo").addEventListener("contextmenu",function(e){ e.preventDefault(); });
 $("bonusClose").addEventListener("click",closeBonus);
 $("bonusDone").addEventListener("click",closeBonus);
 $("bonus").addEventListener("click",function(e){ if(e.target===$("bonus")) closeBonus(); });
+$("videosBtn").addEventListener("click",showVideos);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("bonus").hidden) closeBonus(); });
 
 /* ---------------------------------------------------------------
@@ -665,7 +873,8 @@ window.__ss={
   sentences:SENT,
   counts:function(){var c={easy:0,medium:0,hard:0};SENT.forEach(function(s){c[s.level]++;});c.total=SENT.length;return c;},
   info:function(){ return {guesses:cur.guesses,failed:cur.failed,id:cur.s.id,level:cur.s.level,shown:cur.s.shownText,correct:cur.s.correct,mistakes:cur.s.mistakes.slice(),found:foundCount(),done:cur.done,
-      completed:saved.completed,score:saved.score,streak:session.streak,bagLeft:bag.length,reshuffles:session.reshuffles,drawn:session.drawn}; },
+      completed:saved.completed,score:saved.score,streak:session.streak,bagLeft:bag.length,reshuffles:session.reshuffles,drawn:session.drawn,
+      watchesLeft:saved.watchesLeft|0,unlockedVideos:saved.unlockedVideos.slice(),watchActive:watchActive,activeUnlockId:activeUnlockId,outOfWatchesMsg:OUT_OF_WATCHES}; },
   solve:function(){
     if(!cur||cur.done) return false;
     cur.s.mistakes.forEach(function(m){ if(!cur.open[m.key]) reveal(m); var inp=cur.inputs[m.key]; inp.value=m.right; sizeInput(inp); });
@@ -673,6 +882,9 @@ window.__ss={
   },
   setCompleted:function(n){ saved.completed=Math.max(0,n|0); save(); updateHud(); return saved.completed; },
   showBonus:showBonus,
+  showVideos:showVideos,
+  unlockVideo:function(){ return unlockVideo(); },
+  watchVideo:function(id){ return startWatch(id); },
   animals:ANIMALS,
   next:nextSentence,
   load:function(id){ closeReward(); loadSentence(SENT[id]); },
